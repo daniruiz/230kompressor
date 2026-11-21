@@ -67,7 +67,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261104-language" />
+    <link rel="stylesheet" href="styles.css?v=20261121-pricing" />
     <link rel="stylesheet" href="seo.css" />
     <script src="language.js?v=20261109"></script>
     <script src="app.js?v=20261104-language" defer></script>
@@ -125,6 +125,11 @@
             "serviceType": "Bosch ME2.1 ECU tuning",
             "url": "https://m111kompressor.drasite.com/#tuning",
             "provider": { "@id": "https://m111kompressor.drasite.com/#daniel" },
+            "offers": {
+              "@type": "Offer",
+              "price": "240",
+              "priceCurrency": "EUR"
+            },
             "description": "Custom ECU calibration for Mercedes M111 200 and 230 Kompressor engines with Bosch ME2.1. Stage 1, Stage 2 and Stage 3 packages for the 230 Kompressor; individual assessment for the 200 Kompressor."
           },
           {
@@ -249,6 +254,10 @@
             <p class="hero-intro">
               More response. More character.<br />A calibration made for your
               Kompressor.
+            </p>
+            <p class="tune-price">
+              <span class="tune-price-label">Custom ECU tune</span>
+              <strong>€240</strong>
             </p>
             <p class="hero-description">
               Custom Bosch ME2.1 ECU remapping for Mercedes M111 200 and 230
@@ -489,7 +498,9 @@
               </li>
               <li class="map-option">
                 <span
-                  ><strong>Immo off</strong
+                  ><strong class="option-title"
+                    >Immo off
+                    <span class="option-price">+€60 extra</span></strong
                   ><small>Software-based immobiliser deactivation</small></span
                 >
               </li>
@@ -611,9 +622,7 @@
             <a href="#contact">Discuss your configuration ↗</a>
           </p>
         </div>
-        <p class="section-note">
-          PAID TUNING SERVICE / QUOTED ACCORDING TO YOUR SETUP AND SCOPE
-        </p>
+        <p class="section-note">ECU TUNING: €240 / OPTIONAL IMMO OFF: +€60</p>
       </section>
 
       <section
@@ -911,8 +920,8 @@
             <span>03 / YOUR PROPOSAL</span>
             <h3>Define the calibration.</h3>
             <p>
-              We agree the scope, options and price. The tune is planned around
-              the full setup you have built.
+              We agree the scope and options. The tune is planned around the
+              full setup you have built.
             </p>
           </article>
         </div>
@@ -978,9 +987,8 @@
               How much does a remap cost?<span aria-hidden="true">+</span>
             </summary>
             <p>
-              Quotes depend on the software version, modifications, selected
-              options and scope of work. Tell me about your setup for a tailored
-              proposal.
+              The remap costs <strong>€240</strong>. Optional Immo off adds
+              <strong>€60</strong>.
             </p>
           </details>
           <details>

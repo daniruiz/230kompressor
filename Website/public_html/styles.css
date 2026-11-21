@@ -245,6 +245,35 @@ nav > a:hover {
   max-width: 410px;
   margin-top: 14px;
 }
+
+.tune-price {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 16px 22px;
+  border-radius: 8px;
+  background: linear-gradient(120deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  box-shadow: 0 8px 24px #080c1955;
+}
+.tune-price-label {
+  max-width: 160px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tune-price strong {
+  font-size: clamp(38px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
 .hero-actions {
   display: flex;
   align-items: center;
@@ -493,6 +522,22 @@ nav > a:hover {
   line-height: 1.8;
   color: var(--muted);
   margin-top: 5px;
+}
+.map-option .option-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.option-price {
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 .option-note {
   margin-top: auto;
