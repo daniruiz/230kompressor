@@ -61,11 +61,13 @@ class Sim4leReader:
         if not re.fullmatch(rb'657781\d{4}[-\w]{2}', identity):
             raise DiagnosticError('SIM4LE: unrecognised software family ' + repr(identity))
         self.ecu_software = identity.decode('ascii')
-        self.ecu_identification_status = 'fixed_layout_checked_5122_5126'
+        self.ecu_identification_status = 'identified_layout_pending'
+        self.snapshot_size = None
+        self.mode = 'SIM4LE · 2101'
         # Log measured identity separately: 5116 has live layout evidence, not its ROM.
         self.journal.write('ecu_identification', ecu_family='SIM4LE',
             software=self.ecu_software, status=self.ecu_identification_status,
-            group_read_policy='2101 fixed 178 bytes; no auxiliary reads',
+            group_read_policy='2101 length-selected 171/178 bytes; no auxiliary reads',
             injection_basis='base_4us_nominal_720deg', voltage_source='ECU 2101 offset 73')
         notice('SIM4LE · ' + self.ecu_software)
 
@@ -76,9 +78,17 @@ class Sim4leReader:
 
     def read(self):
         started = time.monotonic()
-        payload = self.query(b'\x21\x01', b'\x61\x01', 180)
+        payload = self.query(b'\x21\x01', b'\x61\x01', None)
         ended = time.monotonic()
         self.latest = decode_snapshot(payload, at=ended, duration_ms=(ended - started) * 1000)
+        size = len(self.latest.ecu_raw)
+        if getattr(self, 'snapshot_size', None) != size:
+            self.snapshot_size = size
+            self.ecu_identification_status = ('provisional_171_prefix_offsets' if size == 171
+                                              else '178_byte_layout')
+            self.mode = 'SIM4LE · 2101' + (' · 171 experimental' if size == 171 else '')
+            self.journal.write('ecu_snapshot_layout', software=self.ecu_software,
+                               data_bytes=size, status=self.ecu_identification_status)
         return self.latest
 
     def recover(self, error, consecutive, notice):

@@ -41,6 +41,26 @@ class Sim4leReaderTest {
         }
     }
 
+    @Test fun unknownSoftwareSelectsSnapshotLayoutByResponseLength() {
+        val adapter = Adapter()
+        adapter.replies["1A94 1"] = frame(byteArrayOf(0x5A, 0x94.toByte()) + "6577815999--".toByteArray())
+        val reader = Sim4leReader(adapter, log, {}, { adapter.clock })
+        reader.identify {}
+        assertEquals("identified_layout_pending", reader.ecuIdentificationStatus)
+        for (size in listOf(171, 178, 171)) {
+            adapter.replies["2101 1"] = frame(byteArrayOf(0x61, 1) + ByteArray(size))
+            assertEquals(size, reader.read().ecuRaw.size)
+            assertEquals(size == 171, reader.mode.contains("experimental"))
+        }
+        for (size in listOf(170, 172, 177, 179)) {
+            adapter.replies["2101 1"] = frame(byteArrayOf(0x61, 1) + ByteArray(size))
+            try {
+                reader.read()
+                fail("Unexpected block length must be rejected")
+            } catch (_: DiagnosticException) {}
+        }
+    }
+
     @Test fun unknown5116IsReadInOneFixedQueryPerCycle() {
         val adapter = Adapter()
         val reader = Sim4leReader(adapter, log, { adapter.clock += it }, { adapter.clock })

@@ -9,8 +9,10 @@ internal object Sim4leDecoder {
     fun temperature(raw: Int): Int = maxOf(0, raw * 96 / 128 - 8) - 40
 
     fun decode(payload: ByteArray, at: Long = monoMs(), acquisitionMs: Double = 0.0): Sample {
-        if (payload.size != DATA_SIZE + 2 || payload[0].u() != 0x61 || payload[1].u() != 0x01)
-            throw DiagnosticException("SIM4LE: expected 61 01 followed by 178 bytes")
+        // Short-block prefix offsets remain provisional until its ROM is available.
+        val size = payload.size - 2
+        if (size !in listOf(171, DATA_SIZE) || payload[0].u() != 0x61 || payload[1].u() != 0x01)
+            throw DiagnosticException("SIM4LE: expected 171 or 178 data bytes after 61 01; received $size")
         val data = payload.copyOfRange(2, payload.size)
         fun raw(i: Int) = data[i].u()
         fun word(i: Int) = raw(i) or (raw(i + 1) shl 8)
@@ -37,7 +39,8 @@ internal object Sim4leDecoder {
             "coolant_retained_raw" to raw(89), "atmospheric_pressure_raw" to word(90),
             "oxygen2_voltage_V" to minOf(word(92), 200) / 200.0,
             "idle_target_rpm" to word(147), "bypass_reference_raw" to word(149),
-            "bypass_pot1_raw" to word(171), "bypass_pot2_raw" to word(173),
+            "bypass_pot1_raw" to if (size == DATA_SIZE) word(171) else null,
+            "bypass_pot2_raw" to if (size == DATA_SIZE) word(173) else null,
             "ecu_voltage_raw" to raw(73), "voltage_conversion_status" to "nominal_0.1V_per_count",
         )
         (0..3).forEach { fields["knock_level_${it + 1}_raw"] = raw(95 + it) }

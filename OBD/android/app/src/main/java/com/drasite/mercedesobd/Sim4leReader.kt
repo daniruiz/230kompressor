@@ -14,9 +14,11 @@ class Sim4leReader(
         private set
     override var ecuIdentificationStatus = "pending"
         private set
-    override val mode = "SIM4LE · 2101"
+    override val mode get() = if (ecuSoftware == "6577815114--")
+        "SIM4LE · 2101 · 5114 experimental" else "SIM4LE · 2101"
     override val transportProfile get() = "KWP · ${gap} ms"
     override val faultScope = "confirmed_obd"
+    private var snapshotSize: Int? = null
     private var gap = 60L
     private var lastBus: Long? = null
     private var suffix = true
@@ -38,7 +40,7 @@ class Sim4leReader(
             throw DiagnosticException("$value: ${reply.take(120)}")
     }
 
-    private fun query(request: String, prefix: String, length: Int): ByteArray {
+    private fun query(request: String, prefix: String, length: Int?): ByteArray {
         var reply = command(request + if (suffix) " 1" else "")
         if (reply.trim() == "?" && suffix) {
             suffix = false
@@ -68,10 +70,11 @@ class Sim4leReader(
         if (!identity.matches(Regex("657781\\d{4}[-\\w]{2}")))
             throw DiagnosticException("SIM4LE: unrecognised software family $identity")
         ecuSoftware = identity
-        ecuIdentificationStatus = "fixed_layout_checked_5122_5126"
+        ecuIdentificationStatus = "identified_layout_pending"
+        snapshotSize = null
         log.event("ecu_identification", "ecu_family" to "SIM4LE", "software" to identity,
             "status" to ecuIdentificationStatus,
-            "group_read_policy" to "2101 fixed 178 bytes; no auxiliary reads",
+            "group_read_policy" to "2101 length-selected 171/178 bytes; no auxiliary reads",
             "injection_basis" to "base_4us_nominal_720deg", "voltage_source" to "ECU 2101 offset 73")
         notice("SIM4LE · $identity")
     }
@@ -83,9 +86,17 @@ class Sim4leReader(
 
     override fun read(): Sample {
         val start = now()
-        val payload = query("2101", "6101", 180)
+        val payload = query("2101", "6101", null)
         val end = now()
-        return Sim4leDecoder.decode(payload, end, (end - start).toDouble())
+        val sample = Sim4leDecoder.decode(payload, end, (end - start).toDouble())
+        val size = sample.ecuRaw.size
+        if (snapshotSize != size) {
+            snapshotSize = size
+            ecuIdentificationStatus = if (size == 171) "provisional_171_prefix_offsets" else "178_byte_layout"
+            log.event("ecu_snapshot_layout", "software" to ecuSoftware,
+                "data_bytes" to size, "status" to ecuIdentificationStatus)
+        }
+        return sample
     }
 
     override fun recover(error: DiagnosticException, consecutive: Int): Int {

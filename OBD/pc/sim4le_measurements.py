@@ -31,8 +31,10 @@ def temperature(raw):
 
 
 def decode_snapshot(payload, **timing):
-    if len(payload) != 180 or payload[:2] != b'\x61\x01':
-        raise DiagnosticError('SIM4LE: expected 61 01 followed by 178 bytes')
+    # Short-block prefix offsets are provisional until its ROM is available.
+    size = len(payload) - 2
+    if size not in (171, 178) or payload[:2] != b'\x61\x01':
+        raise DiagnosticError(f'SIM4LE: expected 171 or 178 data bytes after 61 01; received {size}')
     data = bytes(payload[2:])
     word = lambda i: int.from_bytes(data[i:i + 2], 'little')
     percent = lambda i: signed(word(i)) * 100 / 65536
@@ -57,7 +59,8 @@ def decode_snapshot(payload, **timing):
         coolant_retained_raw=data[89], atmospheric_pressure_raw=word(90),
         oxygen2_voltage_V=min(word(92), 200) / 200,
         idle_target_rpm=word(147), bypass_reference_raw=word(149),
-        bypass_pot1_raw=word(171), bypass_pot2_raw=word(173),
+        bypass_pot1_raw=word(171) if size == 178 else None,
+        bypass_pot2_raw=word(173) if size == 178 else None,
         ecu_voltage_raw=data[73], voltage_conversion_status='nominal_0.1V_per_count',
     )
     fields.update({f'knock_level_{i + 1}_raw': data[95 + i] for i in range(4)})
