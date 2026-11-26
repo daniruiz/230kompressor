@@ -351,7 +351,7 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x2" mmedaddress="0x48f0" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>km/h</units>
-      <decimalpl>2</decimalpl>
+      <decimalpl>0</decimalpl>
       <min>0</min>
       <max>4095.9375</max>
       <outputtype>1</outputtype>
@@ -2097,7 +2097,7 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x2" mmedaddress="0x308f0" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>km/h</units>
-      <decimalpl>2</decimalpl>
+      <decimalpl>0</decimalpl>
       <min>0</min>
       <max>4095.9375</max>
       <outputtype>1</outputtype>
