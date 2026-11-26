@@ -2,7 +2,9 @@
 """Export WinOLS CSV definitions as PNG tables, MAF curves and ASCII SW versions.
 
 Axis units and conversions come from the CSV; raw axes are not converted to
-physical units automatically. CSV comments are displayed below each image.
+physical units automatically, except the Catalyst Heating Coolant Temperature
+Window, which uses the ROM's ADC-to-coolant conversion curves.
+CSV comments are displayed below each image.
 Camshaft adjustment images include the hexadecimal bytes and decoded variants.
 Supercharger clutch images use the same categorical design for OFF/ON/HOLD.
 BIN files are never modified.
@@ -137,6 +139,59 @@ def extract(blob, row):
     if not np.isfinite(values).all():
         raise ValueError('Non-finite values')
     return values.reshape(rows, cols)
+
+
+CATALYST_WINDOW_NAME = 'catalyst heating coolant temperature window'
+
+
+def is_catalyst_window(row):
+    return table_name(row) == CATALYST_WINDOW_NAME
+
+
+def coolant_window_celsius(blob, definitions, window_row, raw_values):
+    """Use the ROM's ADC-to-coolant conversion, not a calibration map axis.
+
+    Internal coolant = ADC >> 2. Use ADC = raw * 4 (the bottom of that
+    quantization interval). The OBD converter uses four curves selected by
+    ADC's high byte, interpolates the low byte, then subtracts 20 and clamps;
+    the resulting OBD byte represents Celsius + 40. These curves are shared
+    by both calibration banks. Reject unknown firmware instead of guessing.
+    """
+    if (window_row['DataOrg'] != 'eByte'
+            or integer(window_row.get('bSigned') or '0')
+            or raw_values.size != 2
+            or number(window_row['Fieldvalues.Factor']) != 1
+            or number(window_row['Fieldvalues.Offset']) != 0
+            or not np.all((raw_values >= 0) & (raw_values <= 255))):
+        raise ValueError('Catalyst window requires two unsigned raw bytes')
+    pattern = (rb'\xf2\xf0.\x83\xc0\x11\x5c\x11\xd4\x11(..)'
+               rb'\xc0\x05\xda...\x27\xfa\x14\x00')
+    matches = list(re.finditer(pattern, blob, re.DOTALL))
+    # Coolant is immediately followed by the equivalent intake conversion.
+    if len(matches) != 2 or matches[1].start() - matches[0].start() != 30:
+        raise ValueError('Cannot identify the coolant conversion routine uniquely')
+    directory = int.from_bytes(matches[0][1], 'little')
+    result = np.empty_like(raw_values, dtype=float)
+    for index, raw in np.ndenumerate(raw_values):
+        adc = int(raw) * 4
+        pointer = directory + 2 * (adc >> 8)
+        address = int.from_bytes(blob[pointer:pointer + 2], 'little')
+        if address + 6 > len(blob):
+            raise ValueError('Unsupported coolant conversion curve')
+        origin = int.from_bytes(blob[address + 2:address + 4], 'little')
+        shift, count = blob[address + 4:address + 6]
+        if not 1 <= shift <= 8 or count < 2 or address + 6 + count > len(blob):
+            raise ValueError('Invalid coolant conversion curve layout')
+        nodes = np.frombuffer(blob, dtype=np.uint8, count=count, offset=address + 6)
+        position = max(0, (adc & 255) - origin)
+        cell, fraction = divmod(position, 1 << shift)
+        if cell >= count - 1:
+            converted = int(nodes[-1])
+        else:
+            lo, hi = int(nodes[cell]), int(nodes[cell + 1])
+            converted = lo + ((hi - lo) * fraction + (1 << (shift - 1))) // (1 << shift)
+        result[index] = max(0, converted - 20) - 40
+    return result
 
 
 def extract_ascii(blob, row):
@@ -553,10 +608,12 @@ def render(job, destination, limits, cmap_name, dpi):
     unit = row.get('Fieldvalues.Unit', '-')
     fig.colorbar(im, ax=ax, fraction=.035, pad=.03).set_label(unit if unit != '-' else 'Value')
     fig.suptitle(row['Name'] + '\n' + job['binary'].name, fontsize=11, y=.99)
+    conversion = row.get('_physical_conversion') or (
+        f"raw × {row['Fieldvalues.Factor']} + ({row['Fieldvalues.Offset']})")
     fig.text(.02, .015,
              f"Address: 0x{integer(row['Fieldvalues.StartAddr']):X} | {rows} × {cols} | "
              f"{row['DataOrg']} | CSV: {job['definition'].name}\n"
-             f"Conversion: raw × {row['Fieldvalues.Factor']} + ({row['Fieldvalues.Offset']}) | "
+             f"Conversion: {conversion} | "
              f"Axes: X = {axis_origin(row, 'AxisX')} | Y = {axis_origin(row, 'AxisY')}", fontsize=8)
     fig.tight_layout(rect=(0, .075, 1, .91))
     save_figure(fig, job, destination, dpi)
@@ -615,6 +672,14 @@ def main():
                                      folder=folder))
                     continue
                 values = extract(blob, row)
+                if is_catalyst_window(row):
+                    values = coolant_window_celsius(blob, rows, row, values)
+                    # Keep the CSV untouched; update only exported labels, values,
+                    # scale and precision in the image/manifest for this map.
+                    row = dict(row)
+                    row['Fieldvalues.Unit'] = '°C'
+                    row['Precision'] = '1'
+                    row['_physical_conversion'] = 'ROM ADC-to-coolant curves → °C (ADC = raw × 4)'
                 xaxis = axis(blob, row, 'AxisX', values.shape[1])
                 yaxis = axis(blob, row, 'AxisY', values.shape[0])
 
@@ -685,6 +750,10 @@ def main():
                              minimum=float(job['values'].min()), maximum=float(job['values'].max()),
                              axes=dict(x=axis_metadata(job['row'], 'AxisX', *job['xaxis']),
                                        y=axis_metadata(job['row'], 'AxisY', *job['yaxis']))))
+        if is_catalyst_window(job['row']):
+            manifest[-1]['value_unit'] = '°C'
+            manifest[-1]['values_celsius'] = job['values'].tolist()
+            manifest[-1]['temperature_conversion'] = 'ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization'
         if 'camshaft' in job:
             manifest[-1]['camshaft'] = camshaft_metadata(job['camshaft'])
         elif 'clutch' in job:
