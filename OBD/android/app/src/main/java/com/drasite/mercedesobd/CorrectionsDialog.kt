@@ -79,6 +79,11 @@ internal class CorrectionsDialog(
                 ?: readings.additiveRaw?.let { String.format(I18n.locale, "%+d", it) + tr(" unidades ECU", " ECU units") } ?: "—",
             readings.additiveRaw?.takeIf { readings.additiveMs != null }?.let {
                 String.format(I18n.locale, "%+d", it) + tr(" unidades ECU", " ECU units") })
+        value.maps?.let {
+            row(tr("Banco de mapas", "Map bank"), it.bank?.toString() ?: "—")
+            row(tr("Avance", "Ignition"), it.ignition.toString())
+            row(tr("Gasolina", "Fuel"), it.fuel.toString())
+        }
         rows.addView(panel.text(if (readings.additiveMs != null)
             tr("Tiempo de la aditiva estimado. Actualiza para volver a consultar.",
                 "Additive duration is estimated. Refresh to read again.") else
@@ -92,7 +97,7 @@ internal class CorrectionsDialog(
         busy = true
         refresh.available(false)
         panel.subtitle.text = description
-        status(tr("Leyendo LTFT low, high y corrección aditiva…", "Reading LTFT low, high and additive correction…"), DialogPanel.CYAN, true)
+        status(tr("Leyendo correcciones y selección de mapas…", "Reading corrections and map selection…"), DialogPanel.CYAN, true)
         val accepted = session.corrections({ active }) { result ->
             handler.post {
                 if (!live()) return@post

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from fuel_corrections import CorrectionMeasurements, FuelCorrections
+from fuel_corrections import CorrectionMeasurements, FuelCorrections, MapSelection
 from mercedes_dashboard import CorrectionsMenu
 from demo_samples import demo_corrections
 import dashboard_i18n
@@ -14,6 +14,47 @@ from rich.console import Console
 
 
 class FuelCorrectionTests(unittest.TestCase):
+    def test_map_selection_menu_and_log(self):
+        menu = CorrectionsMenu()
+        menu.result = FuelCorrections(32768, 32768, 0, maps=MapSelection(12, 2, 128, 1))
+        output = io.StringIO()
+        console = Console(file=output, width=78, color_system=None)
+        with patch.object(dashboard_i18n, 'LANGUAGE', 'es'):
+            console.print(menu.render(console, height=menu.preferred_height()))
+        for label in ('Banco de mapas', 'Avance', 'Gasolina'):
+            self.assertIn(label, output.getvalue())
+        fields = menu.result.log_values(8 / 3)
+        self.assertEqual((fields['map_bank'], fields['ignition_table'], fields['fuel_table']), (2, 1, 2))
+
+    def test_map_selection_priority_and_cold_override(self):
+        for b in (0, 2):
+            for c in (0, 128):
+                for d in (0, 1):
+                    result = MapSelection(1, b, c, d)
+                    self.assertEqual(result.bank, 1)
+                    self.assertEqual(result.ignition, 1 if d else 2)
+                    self.assertEqual(result.fuel, (2 if c else 1) if b else 3)
+        self.assertEqual(MapSelection(12, 0, 128, 0, True).fuel, 1)
+        self.assertEqual(MapSelection(12, 2, 128, 0, True).fuel, 2)
+        self.assertEqual(MapSelection(12, 0, 0, 0).bank, 2)
+        self.assertIsNone(MapSelection(13, 0, 0, 0).bank)
+
+    def test_selector_reads_are_profile_specific(self):
+        from mercedes_dashboard import ELM, ECU_PROFILES
+        for profile in ECU_PROFILES:
+            reader = object.__new__(ELM)
+            words = {profile.map_bank_address: 1, 0x9C0A: 0, 0x9C0C: 0x0180,
+                     0xF734: 200 << 8}
+            if profile.fuel_cold_threshold_address is not None:
+                words[profile.fuel_cold_threshold_address] = 200
+            reader._read_memory_word = Mock(side_effect=words.__getitem__)
+            result = reader._read_map_selection(profile)
+            self.assertEqual(result.ignition, 1)
+            self.assertEqual(result.fuel, 1 if profile.fuel_cold_threshold_address else 3)
+            self.assertEqual(reader._read_memory_word.call_count,
+                             5 if profile.fuel_cold_threshold_address else 3)
+
+
     def test_sim4le_menu_only_shows_learned_values_in_both_languages(self):
         for language in ('en', 'es'):
             menu = CorrectionsMenu(demo=True)

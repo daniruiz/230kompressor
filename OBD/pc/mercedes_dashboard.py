@@ -61,7 +61,7 @@ if __package__:
     from .dashboard_sample import Sample
     from .demo_samples import demo_sample, demo_corrections
     from .measurements import Measurements
-    from .fuel_corrections import FuelCorrections
+    from .fuel_corrections import FuelCorrections, MapSelection
     from .temperature_alerts import TemperatureAlerts
     from .dashboard_i18n import tr, rpm_text, mode_text, profile_text, localized_arguments
 else:
@@ -75,7 +75,7 @@ else:
     from dashboard_sample import Sample
     from demo_samples import demo_sample, demo_corrections
     from measurements import Measurements
-    from fuel_corrections import FuelCorrections
+    from fuel_corrections import FuelCorrections, MapSelection
     from temperature_alerts import TemperatureAlerts
     from dashboard_i18n import tr, rpm_text, mode_text, profile_text, localized_arguments
 
@@ -134,22 +134,24 @@ class ECUProfile:
     ltft_low_address: int = 0x900C
     ltft_high_address: int = 0x9014
     additive_address: int = 0x9020
+    map_bank_address: int = 0x9874
+    fuel_cold_threshold_address: int | None = None
 
 
 # Matched to code and ROM in the ten supplied original binaries, not to values
 # that merely look like trims. The software reference may survive calibration edits.
 # Service 23: 404 at 3AC30; 643 at 3ACE2. No additional identity is required.
 ECU_PROFILES = (
-    ECUProfile('114.235034.34', 0xE2AC),
+    ECUProfile('114.235034.34', 0xE2AC, map_bank_address=0x9870),
     ECUProfile('114.235153.52', 0xE492),
     ECUProfile('114.235035.52', 0xE492),
     ECUProfile('114.235355.56', 0xE492),
     ECUProfile('114.235404.04', 0xE496),
-    ECUProfile('114.235516.16', 0xE49E),
-    ECUProfile('114.235819.20', 0xE49E),
-    ECUProfile('114.236338.39', 0xE4C6),
-    ECUProfile('114.236438.40', 0xE4C6),
-    ECUProfile('114.236643.43', 0xD4DC, 0x920C, 0x9214, 0x9220),
+    ECUProfile('114.235516.16', 0xE49E, map_bank_address=0x9870, fuel_cold_threshold_address=0x4744),
+    ECUProfile('114.235819.20', 0xE49E, map_bank_address=0x9870, fuel_cold_threshold_address=0x4748),
+    ECUProfile('114.236338.39', 0xE4C6, map_bank_address=0x9864, fuel_cold_threshold_address=0x472C),
+    ECUProfile('114.236438.40', 0xE4C6, map_bank_address=0x9864, fuel_cold_threshold_address=0x472C),
+    ECUProfile('114.236643.43', 0xD4DC, 0x920C, 0x9214, 0x9220, map_bank_address=0x9A64, fuel_cold_threshold_address=0x4732),
 )
 ECU_PROFILES_BY_SOFTWARE = {p.software: p for p in ECU_PROFILES}
 
@@ -514,7 +516,7 @@ class CorrectionsMenu:
                 self.message = tr('Espera a recibir datos y pulsa Actualizar.', 'Wait for live data, then select Refresh.')
                 return
             self.busy = True
-            self.message = tr('Leyendo LTFT low, high y corrección aditiva…', 'Reading LTFT low, high and additive correction…')
+            self.message = tr('Leyendo correcciones y selección de mapas…', 'Reading corrections and map selection…')
             self.requests.put_nowait(self.generation)
 
     def service(self, elm: EcuReader | None, journal, demo_ecu='ME2.1'):
@@ -559,9 +561,9 @@ class CorrectionsMenu:
             self.message = tr('Sesión finalizada', 'Session ended')
 
     def preferred_height(self):
-        return 19
+        return 22 if self.result is not None and self.result.maps is not None else 19
 
-    def render(self, console, width=74, height=19):
+    def render(self, console, width=74, height=22):
         with self.lock:
             content = Layout()
             content.split_column(Layout(name='header', size=2), Layout(name='body', ratio=1), Layout(name='actions', size=3))
@@ -584,6 +586,11 @@ class CorrectionsMenu:
                 else:
                     additive = (f'{values.additive_raw:+d} ' + tr('unidades ECU', 'ECU units')) if values.additive_raw is not None else '—'
                     table.add_row(tr('Corrección aditiva', 'Additive correction'), additive)
+                if self.result.maps is not None:
+                    maps = self.result.maps
+                    table.add_row(tr('Banco de mapas', 'Map bank'), str(maps.bank) if maps.bank else '—')
+                    table.add_row(tr('Avance', 'Ignition'), str(maps.ignition))
+                    table.add_row(tr('Gasolina', 'Fuel'), str(maps.fuel))
                 body.extend([table, ''])
             body.extend(['', Text(self.message, style=RED if self.error else CYAN if self.busy else MUTED)])
             content['body'].update(Group(*body))
@@ -1445,10 +1452,27 @@ class ELM:
             raise DiagnosticError(tr('Lectura de correcciones no disponible: software ECU sin verificar',
                                      'Correction readings unavailable: unverified ECU software'))
         # Learned signed additive adaptation: SW404 025942..025AC8 (9020),
-        # SW643 9220. Only the three addresses of a verified profile are read.
+        # SW643 9220. Map selectors are read only on demand.
         return FuelCorrections(self._read_memory_word(profile.ltft_low_address),
                                self._read_memory_word(profile.ltft_high_address),
-                               self._read_memory_word(profile.additive_address))
+                               self._read_memory_word(profile.additive_address),
+                               maps=self._read_map_selection(profile))
+
+    def _read_map_selection(self, profile):
+        # SW404: 0215F8 saves the DPP1 calibration page; 023F3A selects fuel;
+        # 0158E6 selects the shared middle/WOT ignition variant from 9C0D.bit0.
+        # SW516+ adds a coolant override for fuel 3 (e.g. SW643 024224..02422E).
+        # Coding remains at logical 9C0B..9C0D even on SW643.
+        page = self._read_memory_word(profile.map_bank_address) & 255
+        b = self._read_memory_word(0x9C0A) >> 8
+        cd = self._read_memory_word(0x9C0C)
+        cold = False
+        if not b & 2 and profile.fuel_cold_threshold_address is not None:
+            # Logical addresses use the active calibration bank, including tunes.
+            threshold = self._read_memory_word(profile.fuel_cold_threshold_address) & 255
+            coolant = self._read_memory_word(0xF734) >> 8
+            cold = coolant <= threshold
+        return MapSelection(page, b, cd & 255, cd >> 8, cold)
 
     def close(self):
         self.serial.close()

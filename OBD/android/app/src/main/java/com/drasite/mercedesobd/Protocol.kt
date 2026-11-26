@@ -538,7 +538,26 @@ class Elm(
             readMemoryWord(selected.ltftLowAddress),
             readMemoryWord(selected.ltftHighAddress),
             readMemoryWord(selected.additiveAddress),
+            maps = readMapSelection(selected),
         )
+    }
+
+    private fun readMapSelection(profile: EcuProfile): MapSelection {
+        // SW404: 0215F8 saves DPP1; 023F3A selects fuel; 0158E6 selects the
+        // shared middle/WOT ignition variant. SW516+ adds the fuel 3 coolant
+        // override (SW643 024224..02422E). Coding is still logical 9C0B..9C0D.
+        val page = readMemoryWord(profile.mapBankAddress) and 255
+        val b = readMemoryWord(0x9C0A) ushr 8
+        val cd = readMemoryWord(0x9C0C)
+        val thresholdAddress = profile.fuelColdThresholdAddress
+        var cold = false
+        if (b and 2 == 0 && thresholdAddress != null) {
+            // Logical addresses use the active calibration bank, including tunes.
+            val threshold = readMemoryWord(thresholdAddress) and 255
+            val coolant = readMemoryWord(0xF734) ushr 8
+            cold = coolant <= threshold
+        }
+        return MapSelection(page, b, cd and 255, cd ushr 8, cold)
     }
 
     fun optimize(group: Boolean, publish: (Sample) -> Unit, notice: (String) -> Unit) {
