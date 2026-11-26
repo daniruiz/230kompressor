@@ -181,7 +181,7 @@
       "address": "$4754",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -210,11 +210,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
@@ -3957,7 +3957,7 @@
       "address": "$30754",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -3986,11 +3986,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
@@ -7180,7 +7180,7 @@
       "address": "$4692",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -7209,11 +7209,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
@@ -10957,7 +10957,7 @@
       "address": "$30692",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -10986,11 +10986,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
@@ -14180,7 +14180,7 @@
       "address": "$4692",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -14209,11 +14209,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
@@ -17957,7 +17957,7 @@
       "address": "$30692",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -17986,11 +17986,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
@@ -21180,7 +21180,7 @@
       "address": "$4692",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -21209,11 +21209,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
@@ -24957,7 +24957,7 @@
       "address": "$30692",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -24986,11 +24986,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
@@ -28180,7 +28180,7 @@
       "address": "$4698",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -28209,11 +28209,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
@@ -31957,7 +31957,7 @@
       "address": "$30698",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -31986,11 +31986,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
@@ -35180,7 +35180,7 @@
       "address": "$4730",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -35209,11 +35209,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
@@ -38634,7 +38634,7 @@
       "address": "$30730",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -38663,11 +38663,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
@@ -41534,7 +41534,7 @@
       "address": "$4734",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -41563,11 +41563,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
@@ -44988,7 +44988,7 @@
       "address": "$30734",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -45017,11 +45017,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
@@ -47888,7 +47888,7 @@
       "address": "$4718",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -47917,11 +47917,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
@@ -50841,7 +50841,7 @@
       "address": "$30718",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -50870,11 +50870,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
@@ -53240,7 +53240,7 @@
       "address": "$4718",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -53269,11 +53269,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
@@ -56193,7 +56193,7 @@
       "address": "$30718",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -56222,11 +56222,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
@@ -58592,7 +58592,7 @@
       "address": "$471C",
       "image": "06-Catalyst Heating Coolant Temperature Window\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -58621,11 +58621,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
@@ -61545,7 +61545,7 @@
       "address": "$3071C",
       "image": "36-Catalyst Heating Coolant Temperature Window\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -10.0,
-      "maximum": 41.2,
+      "maximum": 41.0,
       "axes": {
         "x": {
           "source": "eDataSrcNone",
@@ -61574,11 +61574,11 @@
       "value_unit": "°C",
       "values_celsius": [
         [
-          41.2,
+          41.0,
           -10.0
         ]
       ],
-      "temperature_conversion": "ROM coolant axis (piecewise-linear interpolation)"
+      "temperature_conversion": "ROM ADC-to-coolant curves; ADC = raw * 4; OBD quantization"
     },
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
