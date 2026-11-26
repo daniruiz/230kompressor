@@ -3771,18 +3771,202 @@
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E29F",
-      "image": "30-SW Version\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
-      "text": "026120457301/114.235034.34"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E1D0",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E1E8",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
+      "definition": "230Kompressor_114.235034.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E1F8",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
+      "definition": "230Kompressor_114.235034.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E208",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
+      "definition": "230Kompressor_114.235034.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E29F",
+      "image": "34-SW Version\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "text": "026120457301/114.235034.34"
+    },
+    {
+      "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
+      "definition": "230Kompressor_114.235034.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "35-======= BANK 2 =======\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 0.0,
       "maximum": 0.0,
       "axes": {
@@ -3813,10 +3997,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30128",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -3848,10 +4032,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$3012A",
-      "image": "33-Launch Rev Limiter\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "37-Launch Rev Limiter\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -3882,10 +4066,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$30134",
-      "image": "34-Rev Limiter\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "38-Rev Limiter\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 5825.0,
       "maximum": 6025.0,
       "axes": {
@@ -3918,10 +4102,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30508",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 92.94117647058822,
       "maximum": 92.94117647058822,
       "axes": {
@@ -3952,10 +4136,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30754",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -3995,10 +4179,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$30874",
-      "image": "37-Injector factor\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "41-Injector factor\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -4029,10 +4213,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$308F0",
-      "image": "38-Vehicle speed limiter\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "42-Vehicle speed limiter\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -4073,10 +4257,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$314B5",
-      "image": "39-Engine Load Model (supercharger OFF)\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -4121,10 +4305,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 43,
+      "position": 47,
       "name": "Engine Load Model (supercharger ON)",
       "address": "$314F5",
-      "image": "43-Engine Load Model (supercharger ON)\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "47-Engine Load Model (supercharger ON)\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 96.0,
       "maximum": 6016.0,
       "axes": {
@@ -4169,10 +4353,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$3191D",
-      "image": "44-MAF reading upper limit\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "48-MAF reading upper limit\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -4217,10 +4401,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31F7E",
-      "image": "45-Warm-up Bypass command minimum\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -4281,10 +4465,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$3207E",
-      "image": "46-Knock retard - bypass command reduction\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -4322,10 +4506,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 47,
+      "position": 51,
       "name": "Supercharger Clutch State",
       "address": "$32086",
-      "image": "47-Supercharger Clutch State\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "51-Supercharger Clutch State\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 0.0,
       "maximum": 2.0,
       "axes": {
@@ -5263,10 +5447,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$32186",
-      "image": "48-Boost Bypass Valve position\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -5327,10 +5511,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$32A1E",
-      "image": "49-Camshaft adjustment\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "53-Camshaft adjustment\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -6480,10 +6664,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$32B12",
-      "image": "50-Injection\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "54-Injection\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -4.6875,
       "maximum": 19.53125,
       "axes": {
@@ -6544,10 +6728,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32C12",
-      "image": "51-Injection\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "55-Injection\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -6608,10 +6792,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32D12",
-      "image": "52-Injection\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "56-Injection\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -6672,10 +6856,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$332C6",
-      "image": "53-Temp Ignition Retard multiplier by load\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -6713,10 +6897,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$332CE",
-      "image": "54-Temp Ignition Retard\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "58-Temp Ignition Retard\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -6761,10 +6945,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$337DA",
-      "image": "55-Spark advance at middle throttle\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -37.5,
       "maximum": -5.25,
       "axes": {
@@ -6825,10 +7009,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$338DA",
-      "image": "56-Spark advance at middle throttle\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -36.0,
       "maximum": -1.5,
       "axes": {
@@ -6889,10 +7073,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$339DA",
-      "image": "57-Spark advance at Wide Open Throttle\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -6945,10 +7129,10 @@
     {
       "binary": "9640-230Kompressor_261204573_114.235034.34.BIN",
       "definition": "230Kompressor_114.235034.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33A5A",
-      "image": "58-Spark advance at Wide Open Throttle\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9640-230Kompressor_261204573_114.235034.34.BIN.png",
       "minimum": -33.75,
       "maximum": -1.5,
       "axes": {
@@ -10770,18 +10954,202 @@
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E485",
-      "image": "30-SW Version\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
-      "text": "026120452701/114.235153.52"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E3B6",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E3CE",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
+      "definition": "230Kompressor_114.235153.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E3DE",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
+      "definition": "230Kompressor_114.235153.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E3EE",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
+      "definition": "230Kompressor_114.235153.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E485",
+      "image": "34-SW Version\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "text": "026120452701/114.235153.52"
+    },
+    {
+      "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
+      "definition": "230Kompressor_114.235153.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "35-======= BANK 2 =======\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -10812,10 +11180,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30062",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -10847,10 +11215,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30064",
-      "image": "33-Launch Rev Limiter\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "37-Launch Rev Limiter\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -10881,10 +11249,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$3006E",
-      "image": "34-Rev Limiter\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "38-Rev Limiter\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -10918,10 +11286,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30448",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 92.94117647058822,
       "maximum": 92.94117647058822,
       "axes": {
@@ -10952,10 +11320,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30692",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -10995,10 +11363,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$307B2",
-      "image": "37-Injector factor\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "41-Injector factor\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -11029,10 +11397,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$3082E",
-      "image": "38-Vehicle speed limiter\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "42-Vehicle speed limiter\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -11073,10 +11441,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$3133D",
-      "image": "39-Engine Load Model (supercharger OFF)\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -11121,10 +11489,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 43,
+      "position": 47,
       "name": "Engine Load Model (supercharger ON)",
       "address": "$3137D",
-      "image": "43-Engine Load Model (supercharger ON)\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "47-Engine Load Model (supercharger ON)\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 96.0,
       "maximum": 6016.0,
       "axes": {
@@ -11169,10 +11537,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$317A5",
-      "image": "44-MAF reading upper limit\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "48-MAF reading upper limit\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -11217,10 +11585,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31E06",
-      "image": "45-Warm-up Bypass command minimum\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -11281,10 +11649,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31F06",
-      "image": "46-Knock retard - bypass command reduction\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -11322,10 +11690,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 47,
+      "position": 51,
       "name": "Supercharger Clutch State",
       "address": "$31F0E",
-      "image": "47-Supercharger Clutch State\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "51-Supercharger Clutch State\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 0.0,
       "maximum": 2.0,
       "axes": {
@@ -12263,10 +12631,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$3200E",
-      "image": "48-Boost Bypass Valve position\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -12327,10 +12695,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$328AA",
-      "image": "49-Camshaft adjustment\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "53-Camshaft adjustment\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -13480,10 +13848,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$3299E",
-      "image": "50-Injection\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "54-Injection\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -4.6875,
       "maximum": 19.53125,
       "axes": {
@@ -13544,10 +13912,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32A9E",
-      "image": "51-Injection\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "55-Injection\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -13608,10 +13976,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32B9E",
-      "image": "52-Injection\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "56-Injection\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -13672,10 +14040,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$33152",
-      "image": "53-Temp Ignition Retard multiplier by load\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -13713,10 +14081,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$3315A",
-      "image": "54-Temp Ignition Retard\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "58-Temp Ignition Retard\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -13761,10 +14129,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$33666",
-      "image": "55-Spark advance at middle throttle\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -37.5,
       "maximum": -5.25,
       "axes": {
@@ -13825,10 +14193,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$33766",
-      "image": "56-Spark advance at middle throttle\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -36.0,
       "maximum": -1.5,
       "axes": {
@@ -13889,10 +14257,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33866",
-      "image": "57-Spark advance at Wide Open Throttle\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -13945,10 +14313,10 @@
     {
       "binary": "9646-230Kompressor_261204527_114.235153.52.BIN",
       "definition": "230Kompressor_114.235153.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$338E6",
-      "image": "58-Spark advance at Wide Open Throttle\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9646-230Kompressor_261204527_114.235153.52.BIN.png",
       "minimum": -33.75,
       "maximum": -1.5,
       "axes": {
@@ -17770,18 +18138,202 @@
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E485",
-      "image": "30-SW Version\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
-      "text": "026120457301/114.235035.52"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E3B6",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E3CE",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
+      "definition": "230Kompressor_114.235035.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E3DE",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
+      "definition": "230Kompressor_114.235035.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E3EE",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
+      "definition": "230Kompressor_114.235035.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E485",
+      "image": "34-SW Version\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "text": "026120457301/114.235035.52"
+    },
+    {
+      "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
+      "definition": "230Kompressor_114.235035.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "35-======= BANK 2 =======\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -17812,10 +18364,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30062",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -17847,10 +18399,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30064",
-      "image": "33-Launch Rev Limiter\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "37-Launch Rev Limiter\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -17881,10 +18433,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$3006E",
-      "image": "34-Rev Limiter\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "38-Rev Limiter\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -17918,10 +18470,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30448",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 92.94117647058822,
       "maximum": 92.94117647058822,
       "axes": {
@@ -17952,10 +18504,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30692",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -17995,10 +18547,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$307B2",
-      "image": "37-Injector factor\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "41-Injector factor\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -18029,10 +18581,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$3082E",
-      "image": "38-Vehicle speed limiter\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "42-Vehicle speed limiter\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -18073,10 +18625,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$3133D",
-      "image": "39-Engine Load Model (supercharger OFF)\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -18121,10 +18673,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 43,
+      "position": 47,
       "name": "Engine Load Model (supercharger ON)",
       "address": "$3137D",
-      "image": "43-Engine Load Model (supercharger ON)\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "47-Engine Load Model (supercharger ON)\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 96.0,
       "maximum": 6016.0,
       "axes": {
@@ -18169,10 +18721,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$317A5",
-      "image": "44-MAF reading upper limit\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "48-MAF reading upper limit\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -18217,10 +18769,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31E06",
-      "image": "45-Warm-up Bypass command minimum\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -18281,10 +18833,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31F06",
-      "image": "46-Knock retard - bypass command reduction\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -18322,10 +18874,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 47,
+      "position": 51,
       "name": "Supercharger Clutch State",
       "address": "$31F0E",
-      "image": "47-Supercharger Clutch State\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "51-Supercharger Clutch State\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 0.0,
       "maximum": 2.0,
       "axes": {
@@ -19263,10 +19815,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$3200E",
-      "image": "48-Boost Bypass Valve position\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -19327,10 +19879,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$328AA",
-      "image": "49-Camshaft adjustment\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "53-Camshaft adjustment\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -20480,10 +21032,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$3299E",
-      "image": "50-Injection\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "54-Injection\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -4.6875,
       "maximum": 19.53125,
       "axes": {
@@ -20544,10 +21096,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32A9E",
-      "image": "51-Injection\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "55-Injection\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -20608,10 +21160,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32B9E",
-      "image": "52-Injection\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "56-Injection\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -20672,10 +21224,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$33152",
-      "image": "53-Temp Ignition Retard multiplier by load\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -20713,10 +21265,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$3315A",
-      "image": "54-Temp Ignition Retard\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "58-Temp Ignition Retard\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -20761,10 +21313,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$33666",
-      "image": "55-Spark advance at middle throttle\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -37.5,
       "maximum": -5.25,
       "axes": {
@@ -20825,10 +21377,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$33766",
-      "image": "56-Spark advance at middle throttle\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -36.0,
       "maximum": -1.5,
       "axes": {
@@ -20889,10 +21441,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33866",
-      "image": "57-Spark advance at Wide Open Throttle\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -20945,10 +21497,10 @@
     {
       "binary": "9707-230Kompressor_261204573_114.235035.52.BIN",
       "definition": "230Kompressor_114.235035.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$338E6",
-      "image": "58-Spark advance at Wide Open Throttle\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9707-230Kompressor_261204573_114.235035.52.BIN.png",
       "minimum": -33.75,
       "maximum": -1.5,
       "axes": {
@@ -24770,18 +25322,202 @@
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E485",
-      "image": "30-SW Version\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
-      "text": "026120474601/114.235355.56"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E3B6",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E3CE",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
+      "definition": "200Kompressor_114.235355.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E3DE",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
+      "definition": "200Kompressor_114.235355.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E3EE",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
+      "definition": "200Kompressor_114.235355.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E485",
+      "image": "34-SW Version\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "text": "026120474601/114.235355.56"
+    },
+    {
+      "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
+      "definition": "200Kompressor_114.235355.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "35-======= BANK 2 =======\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -24812,10 +25548,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30062",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -24847,10 +25583,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30064",
-      "image": "33-Launch Rev Limiter\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "37-Launch Rev Limiter\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -24881,10 +25617,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$3006E",
-      "image": "34-Rev Limiter\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "38-Rev Limiter\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -24918,10 +25654,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30448",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 89.41176470588233,
       "maximum": 89.41176470588233,
       "axes": {
@@ -24952,10 +25688,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30692",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -24995,10 +25731,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$307B2",
-      "image": "37-Injector factor\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "41-Injector factor\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -25029,10 +25765,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$3082E",
-      "image": "38-Vehicle speed limiter\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "42-Vehicle speed limiter\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -25073,10 +25809,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$3133D",
-      "image": "39-Engine Load Model (supercharger OFF)\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -25121,10 +25857,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 43,
+      "position": 47,
       "name": "Engine Load Model (supercharger ON)",
       "address": "$3137D",
-      "image": "43-Engine Load Model (supercharger ON)\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "47-Engine Load Model (supercharger ON)\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 96.0,
       "maximum": 6272.0,
       "axes": {
@@ -25169,10 +25905,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$317A5",
-      "image": "44-MAF reading upper limit\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "48-MAF reading upper limit\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -25217,10 +25953,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31E06",
-      "image": "45-Warm-up Bypass command minimum\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -25281,10 +26017,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31F06",
-      "image": "46-Knock retard - bypass command reduction\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -25322,10 +26058,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 47,
+      "position": 51,
       "name": "Supercharger Clutch State",
       "address": "$31F0E",
-      "image": "47-Supercharger Clutch State\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "51-Supercharger Clutch State\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 0.0,
       "maximum": 2.0,
       "axes": {
@@ -26263,10 +26999,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$3200E",
-      "image": "48-Boost Bypass Valve position\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -26327,10 +27063,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$328B2",
-      "image": "49-Camshaft adjustment\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "53-Camshaft adjustment\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -27480,10 +28216,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$329A6",
-      "image": "50-Injection\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "54-Injection\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -4.6875,
       "maximum": 14.84375,
       "axes": {
@@ -27544,10 +28280,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32AA6",
-      "image": "51-Injection\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "55-Injection\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -27608,10 +28344,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32BA6",
-      "image": "52-Injection\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "56-Injection\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -27672,10 +28408,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$3315A",
-      "image": "53-Temp Ignition Retard multiplier by load\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -27713,10 +28449,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$33162",
-      "image": "54-Temp Ignition Retard\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "58-Temp Ignition Retard\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -27761,10 +28497,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$3366E",
-      "image": "55-Spark advance at middle throttle\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -27825,10 +28561,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$3376E",
-      "image": "56-Spark advance at middle throttle\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -39.75,
       "maximum": -1.5,
       "axes": {
@@ -27889,10 +28625,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$3386E",
-      "image": "57-Spark advance at Wide Open Throttle\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -27945,10 +28681,10 @@
     {
       "binary": "9710-200Kompressor_261204746_114.235355.56.BIN",
       "definition": "200Kompressor_114.235355.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$338EE",
-      "image": "58-Spark advance at Wide Open Throttle\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9710-200Kompressor_261204746_114.235355.56.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -31770,18 +32506,202 @@
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E489",
-      "image": "30-SW Version\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
-      "text": "026120474701/114.235404.04"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E3BA",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E3D2",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
+      "definition": "230Kompressor_114.235404.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E3E2",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
+      "definition": "230Kompressor_114.235404.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E3F2",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
+      "definition": "230Kompressor_114.235404.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E489",
+      "image": "34-SW Version\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "text": "026120474701/114.235404.04"
+    },
+    {
+      "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
+      "definition": "230Kompressor_114.235404.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "35-======= BANK 2 =======\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -31812,10 +32732,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30062",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -31847,10 +32767,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30064",
-      "image": "33-Launch Rev Limiter\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "37-Launch Rev Limiter\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -31881,10 +32801,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$3006E",
-      "image": "34-Rev Limiter\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "38-Rev Limiter\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -31918,10 +32838,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30448",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 89.41176470588233,
       "maximum": 89.41176470588233,
       "axes": {
@@ -31952,10 +32872,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30698",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -31995,10 +32915,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$307B8",
-      "image": "37-Injector factor\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "41-Injector factor\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -32029,10 +32949,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$30832",
-      "image": "38-Vehicle speed limiter\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "42-Vehicle speed limiter\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -32073,10 +32993,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$31307",
-      "image": "39-Engine Load Model (supercharger OFF)\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -32121,10 +33041,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 43,
+      "position": 47,
       "name": "Engine Load Model (supercharger ON)",
       "address": "$31347",
-      "image": "43-Engine Load Model (supercharger ON)\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "47-Engine Load Model (supercharger ON)\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 96.0,
       "maximum": 6272.0,
       "axes": {
@@ -32169,10 +33089,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$316AF",
-      "image": "44-MAF reading upper limit\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "48-MAF reading upper limit\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -32217,10 +33137,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31D10",
-      "image": "45-Warm-up Bypass command minimum\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -32281,10 +33201,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31E10",
-      "image": "46-Knock retard - bypass command reduction\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -32322,10 +33242,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 47,
+      "position": 51,
       "name": "Supercharger Clutch State",
       "address": "$31E18",
-      "image": "47-Supercharger Clutch State\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "51-Supercharger Clutch State\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 0.0,
       "maximum": 2.0,
       "axes": {
@@ -33263,10 +34183,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$31F18",
-      "image": "48-Boost Bypass Valve position\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -33327,10 +34247,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$327BC",
-      "image": "49-Camshaft adjustment\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "53-Camshaft adjustment\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -34480,10 +35400,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$328B0",
-      "image": "50-Injection\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "54-Injection\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -4.6875,
       "maximum": 14.84375,
       "axes": {
@@ -34544,10 +35464,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$329B0",
-      "image": "51-Injection\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "55-Injection\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -34608,10 +35528,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32AB0",
-      "image": "52-Injection\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "56-Injection\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -34672,10 +35592,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$33104",
-      "image": "53-Temp Ignition Retard multiplier by load\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -34713,10 +35633,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$3310C",
-      "image": "54-Temp Ignition Retard\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "58-Temp Ignition Retard\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -34761,10 +35681,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$33618",
-      "image": "55-Spark advance at middle throttle\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -34825,10 +35745,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$33718",
-      "image": "56-Spark advance at middle throttle\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -39.75,
       "maximum": -1.5,
       "axes": {
@@ -34889,10 +35809,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33818",
-      "image": "57-Spark advance at Wide Open Throttle\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -34945,10 +35865,10 @@
     {
       "binary": "9720-230Kompressor_261204747_114.235404.04.BIN",
       "definition": "230Kompressor_114.235404.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33898",
-      "image": "58-Spark advance at Wide Open Throttle\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9720-230Kompressor_261204747_114.235404.04.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -38447,18 +39367,202 @@
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E491",
-      "image": "30-SW Version\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
-      "text": "026120488101/114.235516.16"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E3C2",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E3DA",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
+      "definition": "230Kompressor_114.235516.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E3EA",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
+      "definition": "230Kompressor_114.235516.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E3FA",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
+      "definition": "230Kompressor_114.235516.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E491",
+      "image": "34-SW Version\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "text": "026120488101/114.235516.16"
+    },
+    {
+      "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
+      "definition": "230Kompressor_114.235516.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "35-======= BANK 2 =======\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -38489,10 +39593,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30062",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -38524,10 +39628,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30064",
-      "image": "33-Launch Rev Limiter\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "37-Launch Rev Limiter\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -38558,10 +39662,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$3006E",
-      "image": "34-Rev Limiter\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "38-Rev Limiter\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -38595,10 +39699,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30488",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 89.41176470588233,
       "maximum": 89.41176470588233,
       "axes": {
@@ -38629,10 +39733,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30730",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -38672,10 +39776,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$30852",
-      "image": "37-Injector factor\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "41-Injector factor\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -38706,10 +39810,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$308E8",
-      "image": "38-Vehicle speed limiter\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "42-Vehicle speed limiter\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -38750,10 +39854,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$31201",
-      "image": "39-Engine Load Model (supercharger OFF)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -38798,10 +39902,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 40,
+      "position": 44,
       "name": "Engine Load Model (supercharger ON - default)",
       "address": "$31241",
-      "image": "40-Engine Load Model (supercharger ON - default)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "44-Engine Load Model (supercharger ON - default)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 96.0,
       "maximum": 6048.0,
       "axes": {
@@ -38854,10 +39958,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 41,
+      "position": 45,
       "name": "Engine Load Model (supercharger ON - coding 5)",
       "address": "$312C1",
-      "image": "41-Engine Load Model (supercharger ON - coding 5)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "45-Engine Load Model (supercharger ON - coding 5)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 96.0,
       "maximum": 6016.0,
       "axes": {
@@ -38910,10 +40014,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 42,
+      "position": 46,
       "name": "Engine Load Model (supercharger ON - coding 2)",
       "address": "$31341",
-      "image": "42-Engine Load Model (supercharger ON - coding 2)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "46-Engine Load Model (supercharger ON - coding 2)\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 96.0,
       "maximum": 5760.0,
       "axes": {
@@ -38966,10 +40070,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$316F9",
-      "image": "44-MAF reading upper limit\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "48-MAF reading upper limit\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -39014,10 +40118,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31D5A",
-      "image": "45-Warm-up Bypass command minimum\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -39078,10 +40182,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31E5A",
-      "image": "46-Knock retard - bypass command reduction\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -39119,10 +40223,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 47,
+      "position": 51,
       "name": "Supercharger Clutch State",
       "address": "$31E62",
-      "image": "47-Supercharger Clutch State\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "51-Supercharger Clutch State\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 0.0,
       "maximum": 2.0,
       "axes": {
@@ -39620,10 +40724,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$31EE2",
-      "image": "48-Boost Bypass Valve position\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -39684,10 +40788,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$328EE",
-      "image": "49-Camshaft adjustment\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "53-Camshaft adjustment\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -40837,10 +41941,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$329D2",
-      "image": "50-Injection\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "54-Injection\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -5.46875,
       "maximum": 14.84375,
       "axes": {
@@ -40901,10 +42005,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32AD2",
-      "image": "51-Injection\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "55-Injection\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -40965,10 +42069,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32BD2",
-      "image": "52-Injection\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "56-Injection\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -41029,10 +42133,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$331FE",
-      "image": "53-Temp Ignition Retard multiplier by load\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -41070,10 +42174,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$33206",
-      "image": "54-Temp Ignition Retard\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "58-Temp Ignition Retard\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -41115,10 +42219,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$336A8",
-      "image": "55-Spark advance at middle throttle\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -41179,10 +42283,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$337A8",
-      "image": "56-Spark advance at middle throttle\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -39.75,
       "maximum": -1.5,
       "axes": {
@@ -41243,10 +42347,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$338A8",
-      "image": "57-Spark advance at Wide Open Throttle\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -41299,10 +42403,10 @@
     {
       "binary": "9745-230Kompressor_261204881_114.235516.16.BIN",
       "definition": "230Kompressor_114.235516.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33928",
-      "image": "58-Spark advance at Wide Open Throttle\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9745-230Kompressor_261204881_114.235516.16.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -44801,18 +45905,202 @@
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E491",
-      "image": "30-SW Version\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
-      "text": "026120491501/114.235819.20"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E3C2",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E3DA",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
+      "definition": "230Kompressor_114.235819.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E3EA",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
+      "definition": "230Kompressor_114.235819.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E3FA",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
+      "definition": "230Kompressor_114.235819.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E491",
+      "image": "34-SW Version\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "text": "026120491501/114.235819.20"
+    },
+    {
+      "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
+      "definition": "230Kompressor_114.235819.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "35-======= BANK 2 =======\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -44843,10 +46131,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30062",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -44878,10 +46166,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30064",
-      "image": "33-Launch Rev Limiter\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "37-Launch Rev Limiter\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -44912,10 +46200,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$3006E",
-      "image": "34-Rev Limiter\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "38-Rev Limiter\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -44949,10 +46237,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30490",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 89.41176470588233,
       "maximum": 89.41176470588233,
       "axes": {
@@ -44983,10 +46271,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30734",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -45026,10 +46314,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$3085A",
-      "image": "37-Injector factor\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "41-Injector factor\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -45060,10 +46348,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$308F0",
-      "image": "38-Vehicle speed limiter\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "42-Vehicle speed limiter\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -45104,10 +46392,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$31219",
-      "image": "39-Engine Load Model (supercharger OFF)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -45152,10 +46440,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 40,
+      "position": 44,
       "name": "Engine Load Model (supercharger ON - default)",
       "address": "$31259",
-      "image": "40-Engine Load Model (supercharger ON - default)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "44-Engine Load Model (supercharger ON - default)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 96.0,
       "maximum": 6048.0,
       "axes": {
@@ -45208,10 +46496,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 41,
+      "position": 45,
       "name": "Engine Load Model (supercharger ON - coding 5)",
       "address": "$312D9",
-      "image": "41-Engine Load Model (supercharger ON - coding 5)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "45-Engine Load Model (supercharger ON - coding 5)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 96.0,
       "maximum": 6016.0,
       "axes": {
@@ -45264,10 +46552,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 42,
+      "position": 46,
       "name": "Engine Load Model (supercharger ON - coding 2)",
       "address": "$31359",
-      "image": "42-Engine Load Model (supercharger ON - coding 2)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "46-Engine Load Model (supercharger ON - coding 2)\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 96.0,
       "maximum": 5760.0,
       "axes": {
@@ -45320,10 +46608,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$31711",
-      "image": "44-MAF reading upper limit\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "48-MAF reading upper limit\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -45368,10 +46656,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31D72",
-      "image": "45-Warm-up Bypass command minimum\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -45432,10 +46720,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31E72",
-      "image": "46-Knock retard - bypass command reduction\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -45473,10 +46761,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 47,
+      "position": 51,
       "name": "Supercharger Clutch State",
       "address": "$31E7A",
-      "image": "47-Supercharger Clutch State\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "51-Supercharger Clutch State\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 0.0,
       "maximum": 2.0,
       "axes": {
@@ -45974,10 +47262,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$31EFA",
-      "image": "48-Boost Bypass Valve position\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -46038,10 +47326,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$328CE",
-      "image": "49-Camshaft adjustment\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "53-Camshaft adjustment\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -47191,10 +48479,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$329B2",
-      "image": "50-Injection\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "54-Injection\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -5.46875,
       "maximum": 14.84375,
       "axes": {
@@ -47255,10 +48543,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32AB2",
-      "image": "51-Injection\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "55-Injection\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -47319,10 +48607,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32BB2",
-      "image": "52-Injection\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "56-Injection\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -47383,10 +48671,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$331DE",
-      "image": "53-Temp Ignition Retard multiplier by load\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -47424,10 +48712,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$331E6",
-      "image": "54-Temp Ignition Retard\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "58-Temp Ignition Retard\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -47469,10 +48757,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$33688",
-      "image": "55-Spark advance at middle throttle\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -47533,10 +48821,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$33788",
-      "image": "56-Spark advance at middle throttle\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -39.75,
       "maximum": -1.5,
       "axes": {
@@ -47597,10 +48885,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33888",
-      "image": "57-Spark advance at Wide Open Throttle\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -47653,10 +48941,10 @@
     {
       "binary": "9817-230Kompressor_261204915_114.235819.20.BIN",
       "definition": "230Kompressor_114.235819.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33908",
-      "image": "58-Spark advance at Wide Open Throttle\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9817-230Kompressor_261204915_114.235819.20.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -50654,18 +51942,202 @@
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E4BA",
-      "image": "30-SW Version\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
-      "text": "26120645701/114.236338.39"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E3EA",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E402",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
+      "definition": "230Kompressor_114.236338-114.236438.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E412",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
+      "definition": "230Kompressor_114.236338-114.236438.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E422",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
+      "definition": "230Kompressor_114.236338-114.236438.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E4BA",
+      "image": "34-SW Version\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "text": "26120645701/114.236338.39"
+    },
+    {
+      "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
+      "definition": "230Kompressor_114.236338-114.236438.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "35-======= BANK 2 =======\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -50696,10 +52168,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30056",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -50731,10 +52203,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30058",
-      "image": "33-Launch Rev Limiter\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "37-Launch Rev Limiter\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -50765,10 +52237,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$30062",
-      "image": "34-Rev Limiter\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "38-Rev Limiter\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -50802,10 +52274,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30471",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 89.41176470588233,
       "maximum": 89.41176470588233,
       "axes": {
@@ -50836,10 +52308,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30718",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -50879,10 +52351,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$30840",
-      "image": "37-Injector factor\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "41-Injector factor\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -50913,10 +52385,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$308F0",
-      "image": "38-Vehicle speed limiter\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "42-Vehicle speed limiter\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -50957,10 +52429,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$312A9",
-      "image": "39-Engine Load Model (supercharger OFF)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -51005,10 +52477,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 40,
+      "position": 44,
       "name": "Engine Load Model (supercharger ON - default)",
       "address": "$312E9",
-      "image": "40-Engine Load Model (supercharger ON - default)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "44-Engine Load Model (supercharger ON - default)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 96.0,
       "maximum": 6048.0,
       "axes": {
@@ -51061,10 +52533,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 41,
+      "position": 45,
       "name": "Engine Load Model (supercharger ON - coding 5)",
       "address": "$31369",
-      "image": "41-Engine Load Model (supercharger ON - coding 5)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "45-Engine Load Model (supercharger ON - coding 5)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 96.0,
       "maximum": 6016.0,
       "axes": {
@@ -51117,10 +52589,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 42,
+      "position": 46,
       "name": "Engine Load Model (supercharger ON - coding 2)",
       "address": "$313E9",
-      "image": "42-Engine Load Model (supercharger ON - coding 2)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "46-Engine Load Model (supercharger ON - coding 2)\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 96.0,
       "maximum": 5760.0,
       "axes": {
@@ -51173,10 +52645,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$317A1",
-      "image": "44-MAF reading upper limit\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "48-MAF reading upper limit\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -51221,10 +52693,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31E5C",
-      "image": "45-Warm-up Bypass command minimum\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -51285,10 +52757,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31F5C",
-      "image": "46-Knock retard - bypass command reduction\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -51326,10 +52798,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$31F64",
-      "image": "48-Boost Bypass Valve position\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -51390,10 +52862,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$328B8",
-      "image": "49-Camshaft adjustment\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "53-Camshaft adjustment\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -52543,10 +54015,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$3299C",
-      "image": "50-Injection\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "54-Injection\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -5.46875,
       "maximum": 14.84375,
       "axes": {
@@ -52607,10 +54079,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32A9C",
-      "image": "51-Injection\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "55-Injection\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -52671,10 +54143,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32B9C",
-      "image": "52-Injection\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "56-Injection\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -52735,10 +54207,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$33138",
-      "image": "53-Temp Ignition Retard multiplier by load\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -52776,10 +54248,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$33140",
-      "image": "54-Temp Ignition Retard\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "58-Temp Ignition Retard\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -52821,10 +54293,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$3366A",
-      "image": "55-Spark advance at middle throttle\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -52885,10 +54357,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$3376A",
-      "image": "56-Spark advance at middle throttle\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -39.75,
       "maximum": -1.5,
       "axes": {
@@ -52949,10 +54421,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$3386A",
-      "image": "57-Spark advance at Wide Open Throttle\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -53005,10 +54477,10 @@
     {
       "binary": "9903-230Kompressor_261206457_114.236338.39.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$338EA",
-      "image": "58-Spark advance at Wide Open Throttle\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9903-230Kompressor_261206457_114.236338.39.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -56006,18 +57478,202 @@
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$E4BA",
-      "image": "30-SW Version\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
-      "text": "26120645801/114.236438.40"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$E3EA",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$E402",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
+      "definition": "230Kompressor_114.236338-114.236438.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$E412",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
+      "definition": "230Kompressor_114.236338-114.236438.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$E422",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
+      "definition": "230Kompressor_114.236338-114.236438.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$E4BA",
+      "image": "34-SW Version\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "text": "26120645801/114.236438.40"
+    },
+    {
+      "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
+      "definition": "230Kompressor_114.236338-114.236438.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "35-======= BANK 2 =======\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -56048,10 +57704,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30056",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -56083,10 +57739,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30058",
-      "image": "33-Launch Rev Limiter\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "37-Launch Rev Limiter\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -56117,10 +57773,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$30062",
-      "image": "34-Rev Limiter\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "38-Rev Limiter\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -56154,10 +57810,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30471",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 89.41176470588233,
       "maximum": 89.41176470588233,
       "axes": {
@@ -56188,10 +57844,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$30718",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -56231,10 +57887,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$30840",
-      "image": "37-Injector factor\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "41-Injector factor\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -56265,10 +57921,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$308F0",
-      "image": "38-Vehicle speed limiter\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "42-Vehicle speed limiter\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -56309,10 +57965,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$312A9",
-      "image": "39-Engine Load Model (supercharger OFF)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -56357,10 +58013,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 40,
+      "position": 44,
       "name": "Engine Load Model (supercharger ON - default)",
       "address": "$312E9",
-      "image": "40-Engine Load Model (supercharger ON - default)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "44-Engine Load Model (supercharger ON - default)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 96.0,
       "maximum": 6048.0,
       "axes": {
@@ -56413,10 +58069,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 41,
+      "position": 45,
       "name": "Engine Load Model (supercharger ON - coding 5)",
       "address": "$31369",
-      "image": "41-Engine Load Model (supercharger ON - coding 5)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "45-Engine Load Model (supercharger ON - coding 5)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 96.0,
       "maximum": 6016.0,
       "axes": {
@@ -56469,10 +58125,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 42,
+      "position": 46,
       "name": "Engine Load Model (supercharger ON - coding 2)",
       "address": "$313E9",
-      "image": "42-Engine Load Model (supercharger ON - coding 2)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "46-Engine Load Model (supercharger ON - coding 2)\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 96.0,
       "maximum": 5760.0,
       "axes": {
@@ -56525,10 +58181,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$317A1",
-      "image": "44-MAF reading upper limit\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "48-MAF reading upper limit\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -56573,10 +58229,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31E5C",
-      "image": "45-Warm-up Bypass command minimum\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -56637,10 +58293,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31F5C",
-      "image": "46-Knock retard - bypass command reduction\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -56678,10 +58334,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$31F64",
-      "image": "48-Boost Bypass Valve position\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -56742,10 +58398,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$328B8",
-      "image": "49-Camshaft adjustment\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "53-Camshaft adjustment\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -57895,10 +59551,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$3299C",
-      "image": "50-Injection\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "54-Injection\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -5.46875,
       "maximum": 14.84375,
       "axes": {
@@ -57959,10 +59615,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32A9C",
-      "image": "51-Injection\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "55-Injection\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -58023,10 +59679,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32B9C",
-      "image": "52-Injection\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "56-Injection\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -58087,10 +59743,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$33138",
-      "image": "53-Temp Ignition Retard multiplier by load\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -58128,10 +59784,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$33140",
-      "image": "54-Temp Ignition Retard\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "58-Temp Ignition Retard\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -58173,10 +59829,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$3366A",
-      "image": "55-Spark advance at middle throttle\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -58237,10 +59893,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$3376A",
-      "image": "56-Spark advance at middle throttle\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -39.75,
       "maximum": -1.5,
       "axes": {
@@ -58301,10 +59957,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$3386A",
-      "image": "57-Spark advance at Wide Open Throttle\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -58357,10 +60013,10 @@
     {
       "binary": "9906-230Kompressor_261206458_114.236438.40.BIN",
       "definition": "230Kompressor_114.236338-114.236438.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$338EA",
-      "image": "58-Spark advance at Wide Open Throttle\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9906-230Kompressor_261206458_114.236438.40.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -61358,18 +63014,202 @@
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
       "position": 30,
-      "name": "SW Version",
-      "address": "$D4CF",
-      "image": "30-SW Version\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
-      "text": "026120657001/114.236643.43"
+      "name": "Coolant temperature conversion - segment 0 (shared)",
+      "address": "$D400",
+      "image": "30-Coolant temperature conversion - segment 0 (shared)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "minimum": -50.0,
+      "maximum": 12.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 0.0,
+          "values": [
+            0.0,
+            4.0,
+            8.0,
+            12.0,
+            16.0,
+            20.0,
+            24.0,
+            28.0,
+            32.0,
+            36.0,
+            40.0,
+            44.0,
+            48.0,
+            52.0,
+            56.0,
+            60.0,
+            64.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
     },
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
       "position": 31,
+      "name": "Coolant temperature conversion - segment 1 (shared)",
+      "address": "$D418",
+      "image": "31-Coolant temperature conversion - segment 1 (shared)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "minimum": 12.0,
+      "maximum": 37.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 64.0,
+          "values": [
+            64.0,
+            72.0,
+            80.0,
+            88.0,
+            96.0,
+            104.0,
+            112.0,
+            120.0,
+            128.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
+      "definition": "230Kompressor_114.236643.csv",
+      "position": 32,
+      "name": "Coolant temperature conversion - segment 2 (shared)",
+      "address": "$D428",
+      "image": "32-Coolant temperature conversion - segment 2 (shared)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "minimum": 37.0,
+      "maximum": 67.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 8.0,
+          "offset": 128.0,
+          "values": [
+            128.0,
+            136.0,
+            144.0,
+            152.0,
+            160.0,
+            168.0,
+            176.0,
+            184.0,
+            192.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
+      "definition": "230Kompressor_114.236643.csv",
+      "position": 33,
+      "name": "Coolant temperature conversion - segment 3 (shared)",
+      "address": "$D438",
+      "image": "33-Coolant temperature conversion - segment 3 (shared)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "minimum": 67.0,
+      "maximum": 173.0,
+      "axes": {
+        "x": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Coolant internal raw (uniform nodes) [raw]",
+          "unit": "raw",
+          "factor": 4.0,
+          "offset": 192.0,
+          "values": [
+            192.0,
+            196.0,
+            200.0,
+            204.0,
+            208.0,
+            212.0,
+            216.0,
+            220.0,
+            224.0,
+            228.0,
+            232.0,
+            236.0,
+            240.0,
+            244.0,
+            248.0,
+            252.0,
+            256.0
+          ]
+        },
+        "y": {
+          "source": "eDataSrcNone",
+          "address": null,
+          "label": "Index",
+          "unit": "-",
+          "factor": 1.0,
+          "offset": 0.0,
+          "values": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
+      "definition": "230Kompressor_114.236643.csv",
+      "position": 34,
+      "name": "SW Version",
+      "address": "$D4CF",
+      "image": "34-SW Version\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "text": "026120657001/114.236643.43"
+    },
+    {
+      "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
+      "definition": "230Kompressor_114.236643.csv",
+      "position": 35,
       "name": "======= BANK 2 =======",
       "address": "$30000",
-      "image": "31-======= BANK 2 =======\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "35-======= BANK 2 =======\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 255.0,
       "maximum": 255.0,
       "axes": {
@@ -61400,10 +63240,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 32,
+      "position": 36,
       "name": "Launch Rev Limiter - speed thresholds",
       "address": "$30056",
-      "image": "32-Launch Rev Limiter - speed thresholds\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "36-Launch Rev Limiter - speed thresholds\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 19.2,
       "maximum": 19.2,
       "axes": {
@@ -61435,10 +63275,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 33,
+      "position": 37,
       "name": "Launch Rev Limiter",
       "address": "$30058",
-      "image": "33-Launch Rev Limiter\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "37-Launch Rev Limiter\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 4200.0,
       "maximum": 4200.0,
       "axes": {
@@ -61469,10 +63309,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 34,
+      "position": 38,
       "name": "Rev Limiter",
       "address": "$30062",
-      "image": "34-Rev Limiter\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "38-Rev Limiter\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 5800.0,
       "maximum": 6200.0,
       "axes": {
@@ -61506,10 +63346,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 35,
+      "position": 39,
       "name": "Supercharger load diagnosis - bypass command threshold",
       "address": "$30471",
-      "image": "35-Supercharger load diagnosis - bypass command threshold\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "39-Supercharger load diagnosis - bypass command threshold\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 89.41176470588233,
       "maximum": 89.41176470588233,
       "axes": {
@@ -61540,10 +63380,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 36,
+      "position": 40,
       "name": "Catalyst Heating Coolant Temperature Window",
       "address": "$3071C",
-      "image": "36-Catalyst Heating Coolant Temperature Window\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "40-Catalyst Heating Coolant Temperature Window\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -10.0,
       "maximum": 41.0,
       "axes": {
@@ -61583,10 +63423,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 37,
+      "position": 41,
       "name": "Injector factor",
       "address": "$30846",
-      "image": "37-Injector factor\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "41-Injector factor\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 100.0,
       "maximum": 100.0,
       "axes": {
@@ -61617,10 +63457,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 38,
+      "position": 42,
       "name": "Vehicle speed limiter",
       "address": "$30916",
-      "image": "38-Vehicle speed limiter\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "42-Vehicle speed limiter\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 188.0,
       "maximum": 250.0,
       "axes": {
@@ -61661,10 +63501,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 39,
+      "position": 43,
       "name": "Engine Load Model (supercharger OFF)",
       "address": "$312DB",
-      "image": "39-Engine Load Model (supercharger OFF)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "43-Engine Load Model (supercharger OFF)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 192.0,
       "maximum": 3808.0,
       "axes": {
@@ -61709,10 +63549,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 40,
+      "position": 44,
       "name": "Engine Load Model (supercharger ON - default)",
       "address": "$3131B",
-      "image": "40-Engine Load Model (supercharger ON - default)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "44-Engine Load Model (supercharger ON - default)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 96.0,
       "maximum": 6048.0,
       "axes": {
@@ -61765,10 +63605,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 41,
+      "position": 45,
       "name": "Engine Load Model (supercharger ON - coding 5)",
       "address": "$3139B",
-      "image": "41-Engine Load Model (supercharger ON - coding 5)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "45-Engine Load Model (supercharger ON - coding 5)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 96.0,
       "maximum": 6016.0,
       "axes": {
@@ -61821,10 +63661,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 42,
+      "position": 46,
       "name": "Engine Load Model (supercharger ON - coding 2)",
       "address": "$3141B",
-      "image": "42-Engine Load Model (supercharger ON - coding 2)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "46-Engine Load Model (supercharger ON - coding 2)\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 96.0,
       "maximum": 5760.0,
       "axes": {
@@ -61877,10 +63717,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 44,
+      "position": 48,
       "name": "MAF reading upper limit",
       "address": "$317D3",
-      "image": "44-MAF reading upper limit\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "48-MAF reading upper limit\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 12.44096,
       "maximum": 190.16896,
       "axes": {
@@ -61925,10 +63765,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 45,
+      "position": 49,
       "name": "Warm-up Bypass command minimum",
       "address": "$31E8E",
-      "image": "45-Warm-up Bypass command minimum\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "49-Warm-up Bypass command minimum\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 0.0,
       "maximum": 87.05882352941175,
       "axes": {
@@ -61989,10 +63829,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 46,
+      "position": 50,
       "name": "Knock retard - bypass command reduction",
       "address": "$31F8E",
-      "image": "46-Knock retard - bypass command reduction\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "50-Knock retard - bypass command reduction\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 0.0,
       "maximum": 99.21568627450979,
       "axes": {
@@ -62030,10 +63870,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 48,
+      "position": 52,
       "name": "Boost Bypass Valve position",
       "address": "$31F96",
-      "image": "48-Boost Bypass Valve position\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "52-Boost Bypass Valve position\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 0.0,
       "maximum": 100.011,
       "axes": {
@@ -62094,10 +63934,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 49,
+      "position": 53,
       "name": "Camshaft adjustment",
       "address": "$328F2",
-      "image": "49-Camshaft adjustment\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "53-Camshaft adjustment\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 0.0,
       "maximum": 255.0,
       "axes": {
@@ -63247,10 +65087,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 50,
+      "position": 54,
       "name": "Injection",
       "address": "$329D6",
-      "image": "50-Injection\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "54-Injection\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -5.46875,
       "maximum": 14.84375,
       "axes": {
@@ -63311,10 +65151,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 51,
+      "position": 55,
       "name": "Injection",
       "address": "$32AD6",
-      "image": "51-Injection\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "55-Injection\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -7.8125,
       "maximum": 7.8125,
       "axes": {
@@ -63375,10 +65215,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 52,
+      "position": 56,
       "name": "Injection",
       "address": "$32BD6",
-      "image": "52-Injection\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "56-Injection\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -10.15625,
       "maximum": 14.84375,
       "axes": {
@@ -63439,10 +65279,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 53,
+      "position": 57,
       "name": "Temp Ignition Retard multiplier by load",
       "address": "$33172",
-      "image": "53-Temp Ignition Retard multiplier by load\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "57-Temp Ignition Retard multiplier by load\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 0.0,
       "maximum": 99.99999999999999,
       "axes": {
@@ -63480,10 +65320,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 54,
+      "position": 58,
       "name": "Temp Ignition Retard",
       "address": "$3317A",
-      "image": "54-Temp Ignition Retard\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "58-Temp Ignition Retard\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": 0.0,
       "maximum": 14.25,
       "axes": {
@@ -63525,10 +65365,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 55,
+      "position": 59,
       "name": "Spark advance at middle throttle",
       "address": "$336A4",
-      "image": "55-Spark advance at middle throttle\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "59-Spark advance at middle throttle\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
@@ -63589,10 +65429,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 56,
+      "position": 60,
       "name": "Spark advance at middle throttle",
       "address": "$337A4",
-      "image": "56-Spark advance at middle throttle\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "60-Spark advance at middle throttle\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -39.75,
       "maximum": -1.5,
       "axes": {
@@ -63653,10 +65493,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 57,
+      "position": 61,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$338A4",
-      "image": "57-Spark advance at Wide Open Throttle\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "61-Spark advance at Wide Open Throttle\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -36.0,
       "maximum": -4.5,
       "axes": {
@@ -63709,10 +65549,10 @@
     {
       "binary": "9914-230Kompressor_261206570_114.236643.43.BIN",
       "definition": "230Kompressor_114.236643.csv",
-      "position": 58,
+      "position": 62,
       "name": "Spark advance at Wide Open Throttle",
       "address": "$33924",
-      "image": "58-Spark advance at Wide Open Throttle\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
+      "image": "62-Spark advance at Wide Open Throttle\\9914-230Kompressor_261206570_114.236643.43.BIN.png",
       "minimum": -39.75,
       "maximum": -3.0,
       "axes": {
