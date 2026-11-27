@@ -350,17 +350,20 @@ class FaultMenu:
         except queue.Empty:
             return
         try:
-            self.fault_scope = ('confirmed_obd' if demo_ecu == 'SIM4LE' else None) if elm is None else getattr(elm, 'fault_scope', None)
             if elm is None:
+                self.fault_scope = 'confirmed_obd' if demo_ecu == 'SIM4LE' else None
                 if clear:
                     self.demo_faults.clear()
-                faults = [dict(fault, status=None, scope='confirmed_obd') for fault in self.demo_faults] if self.fault_scope else self.demo_faults
+                faults = ([dict(fault, status=None, scope='confirmed_obd') for fault in self.demo_faults]
+                          if self.fault_scope else self.demo_faults)
                 journal.write('dtc_demo', clear=clear)
-            elif clear:
-                elm.clear_faults()
-                faults = []
             else:
-                faults = elm.read_faults()
+                self.fault_scope = getattr(elm, 'fault_scope', None)
+                if clear:
+                    elm.clear_faults()
+                    faults = []
+                else:
+                    faults = elm.read_faults()
             if clear:
                 self.faults = None
                 self.message = tr('La ECU ha aceptado el borrado. Pulsa 1 para comprobar si quedan errores.',
