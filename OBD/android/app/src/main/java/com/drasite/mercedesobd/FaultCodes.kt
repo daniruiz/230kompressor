@@ -15,14 +15,16 @@ data class FaultCode(val code: String, val status: Int?, val raw: String, val sc
 }
 
 object FaultCodes {
+    private val BYTE_PAIRS = Regex("(?:[0-9A-F]{2})+")
+
     fun decode(reply: String): List<FaultCode> {
         val frames = reply.replace('>', ' ').replace('\r', '\n').lines()
-            .map { it.replace(Regex("\\s+"), "").uppercase(java.util.Locale.ROOT) }
+            .map { it.replace(WHITESPACE, "").uppercase(java.util.Locale.ROOT) }
             .filter { it.isNotEmpty() }
         val result = ArrayList<FaultCode>()
         var complete = false
         for (text in frames) {
-            if (!text.matches(Regex("(?:[0-9A-F]{2})+")))
+            if (!text.matches(BYTE_PAIRS))
                 throw DiagnosticException(tr("Respuesta de averías inválida: $text", "Invalid fault response: $text"))
             val f = unhex(text)
             if (f.size == 3 && f[0].u() == 0x7F && f[1].u() == 0xA1)

@@ -36,7 +36,7 @@ class Sim4leReader(
 
     private fun at(value: String, optional: Boolean = false) {
         val reply = command(value)
-        if (!reply.uppercase(Locale.ROOT).split(Regex("\\s+")).contains("OK") && !optional)
+        if (!reply.uppercase(Locale.ROOT).split(WHITESPACE).contains("OK") && !optional)
             throw DiagnosticException("$value: ${reply.take(120)}")
     }
 

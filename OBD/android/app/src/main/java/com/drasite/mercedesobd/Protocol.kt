@@ -21,6 +21,10 @@ fun ByteArray.hex(): String {
 
 fun unhex(s: String): ByteArray = s.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
 
+// Reply parsers run for every ECU request: compile their shared patterns once.
+internal val WHITESPACE = Regex("\\s+")
+internal val UPPERCASE_HEX = Regex("[0-9A-F]+")
+
 open class DiagnosticException(message: String) : Exception(message)
 
 class LinkTimeout(message: String) : DiagnosticException(message)
@@ -33,6 +37,7 @@ object Decoder {
     // 118A returns the bypass command; 1107 returns processed ECU MAF and load.
     val ids = intArrayOf(0x04, 0x0D, 0x2B, 0x2D, 0x1B, 0x23, 0x01, 0x8A, 0x0B, 0x0A, 0x1F, 0x07)
     const val TICK_US = 8.0 / 3
+    private val VOLTAGE = Regex("([0-9]+(?:\\.[0-9]+)?)\\s*V", RegexOption.IGNORE_CASE)
 
     fun word(b: ByteArray, i: Int) = b[i].u() or (b[i + 1].u() shl 8)
 
@@ -42,8 +47,8 @@ object Decoder {
                 .replace('>', ' ')
                 .replace('\r', '\n')
                 .lines()
-                .map { it.replace(Regex("\\s+"), "").uppercase(Locale.ROOT) }
-                .filter { it.isNotEmpty() && it.length % 2 == 0 && it.matches(Regex("[0-9A-F]+")) }
+                .map { it.replace(WHITESPACE, "").uppercase(Locale.ROOT) }
+                .filter { it.isNotEmpty() && it.length % 2 == 0 && it.matches(UPPERCASE_HEX) }
         val found = frames.filter { it.startsWith(prefix) }
         if (found.size == 1 && found[0].length == length * 2) return unhex(found[0])
         if (found.size > 1) throw DiagnosticException(tr("Respuestas múltiples", "Multiple responses"))
@@ -98,12 +103,11 @@ object Decoder {
     fun adapterVoltage(reply: String): Pair<Double?, String> {
         val lines = reply.replace('>', ' ').replace('\r', '\n').lineSequence()
             .map { it.trim() }
-            .filter { it.isNotEmpty() && !it.replace(Regex("\\s+"), "").equals("ATRV", true) }
+            .filter { it.isNotEmpty() && !it.replace(WHITESPACE, "").equals("ATRV", true) }
             .toList()
         if (lines == listOf("?")) return null to "unsupported"
         if (lines.size != 1) return null to "invalid_response"
-        val match = Regex("([0-9]+(?:\\.[0-9]+)?)\\s*V", RegexOption.IGNORE_CASE)
-            .matchEntire(lines.single())
+        val match = VOLTAGE.matchEntire(lines.single())
         val value = match?.groupValues?.get(1)?.toDoubleOrNull()
             ?.takeIf { it.isFinite() && it in 0.0..30.0 }
         return value to if (value == null) "invalid_response" else "ok"
@@ -186,7 +190,7 @@ class Elm(
 
     fun at(cmd: String, optional: Boolean = false): Boolean {
         val reply = command(cmd)
-        val ok = reply.uppercase(Locale.ROOT).split(Regex("\\s+")).contains("OK")
+        val ok = reply.uppercase(Locale.ROOT).split(WHITESPACE).contains("OK")
         if (!ok && !optional) throw DiagnosticException(tr("$cmd rechazado: ${reply.take(120)}", "$cmd rejected: ${reply.take(120)}"))
         return ok
     }

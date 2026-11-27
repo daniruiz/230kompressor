@@ -4,6 +4,10 @@ import java.util.Locale
 
 /** Reassemble wrapped ELM text, then validate complete addressed KWP frames. */
 internal object Sim4leKwp {
+    private val ADAPTER_ERRORS = listOf("BUFFER FULL", "DATA ERROR", "BUS ERROR", "BUS BUSY", "UNABLE TO CONNECT",
+        "CAN ERROR", "RX ERROR", "STOPPED", "LV RESET", "<ERROR")
+    private val BUS_INIT_STATUS = Regex("(?:SEARCHING|BUS INIT|BUSINIT)[ .:]*(?:OK)?")
+
     fun positive(reply: String, request: String, prefix: String, length: Int?): ByteArray {
         val responses = positives(reply, request, prefix, length)
         if (responses.size != 1) throw DiagnosticException("SIM4LE: expected one complete engine response")
@@ -13,20 +17,18 @@ internal object Sim4leKwp {
     /** Validate every frame before returning any result; 03 may contain several 43 frames. */
     fun positives(reply: String, request: String, prefix: String, length: Int?): List<ByteArray> {
         val upper = reply.uppercase(Locale.ROOT)
-        val errors = listOf("BUFFER FULL", "DATA ERROR", "BUS ERROR", "BUS BUSY", "UNABLE TO CONNECT",
-            "CAN ERROR", "RX ERROR", "STOPPED", "LV RESET", "<ERROR")
-        errors.firstOrNull { upper.contains(it) }?.let { throw DiagnosticException(it) }
+        ADAPTER_ERRORS.firstOrNull { upper.contains(it) }?.let { throw DiagnosticException(it) }
         val echo = request.replace(" ", "").uppercase(Locale.ROOT)
         val chunks = ArrayList<ByteArray>()
         for (source in upper.replace('>', '\n').replace('\r', '\n').lines()) {
             var line = source.trim()
-            val compact = line.replace(Regex("\\s+"), "")
+            val compact = line.replace(WHITESPACE, "")
             if (compact.isEmpty() || (chunks.isEmpty() && (compact == echo || compact == echo + "1"))) continue
-            line = line.replace(Regex("(?:SEARCHING|BUS INIT|BUSINIT)[ .:]*(?:OK)?"), "").trim()
+            line = line.replace(BUS_INIT_STATUS, "").trim()
             if (line.isEmpty() || line == "OK") continue
             if (line == "NO DATA" || line == "?" || line.contains("ERROR")) throw DiagnosticException(line)
-            val hex = line.replace(Regex("\\s+"), "")
-            if (hex.length % 2 != 0 || !hex.matches(Regex("[0-9A-F]+")))
+            val hex = line.replace(WHITESPACE, "")
+            if (hex.length % 2 != 0 || !hex.matches(UPPERCASE_HEX))
                 throw DiagnosticException("SIM4LE: non-hexadecimal response")
             chunks.add(unhex(hex))
         }
