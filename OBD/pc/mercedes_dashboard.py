@@ -1956,6 +1956,77 @@ def advance_panel(values, shown, height, bg):
                  box=box.ROUNDED, style=f'on {bg}', padding=(0,1))
 
 
+def knock_panel(model, values, shown, flashing, now, width, height, bg):
+    alert_color = RED if values.high_retard else ORANGE
+    table = Table.grid(expand=True, padding=(0,2))
+    table.add_column(ratio=1)
+    indices = Table.grid(expand=True, padding=(0,2))
+    for _ in range(4):
+        indices.add_column(ratio=1)
+    row=[]
+    for i in range(4):
+        n=values.retard_degrees[i] if i < len(values.retard_degrees) else None
+        channel = ''
+        if n is not None:
+            separator = '\n' if width < 100 else ': '
+            channel = f'\nC{i+1}{separator}{n:.2f}°'
+        row.append(Text(channel if shown and n is not None else tr(f'CANAL {i+1}   —', f'CHANNEL {i+1}   —'),
+                        style=f'italic bold {MAGENTA}' if n and shown else MUTED))
+    indices.add_row(*row)
+    if model.count > 0:
+        table.add_column(width=max(12,len(str(model.count))+4), justify='right')
+        counter = Text(f'{model.count:04d}', style=f'bold {alert_color}', justify='center')
+        counter_box = Panel(counter, border_style=f'bold {alert_color}',
+                            box=box.HEAVY, padding=(0,1))
+        table.add_row(indices, counter_box)
+    else:
+        table.add_row(indices)
+    correction = values.retard
+    retard_line = Text(('' if model.count > 0 else '\n') + tr('Retardo de encendido: ', 'Ignition retard: '), style=MUTED)
+    retard_line.append(f'{correction:.2f}°' if shown and correction is not None else '—',
+                       style=f'bold {MAGENTA}')
+    body = [table,
+            Align.center(retard_line),
+            '',
+            spark(model.history['retard'],max(3,max(model.history['retard'],default=0)),
+                  max(20,width*2//3-6),height=max(6,height-33),color=MAGENTA,full=True)]
+    if model.events:
+        at,message=model.events[0]
+        body.append(Text(tr(f'\nÚltimo aviso hace {max(0,now-at):.1f} s · {message}', f'\nLast alert {max(0,now-at):.1f} s ago · {message}'),style=MUTED))
+    return Panel(Group(*body), title=Text(tr(' CONTROL DE PICADO ', ' KNOCK CONTROL '), style=f'bold {MAGENTA}'),
+                 box=box.HEAVY if flashing else box.ROUNDED, border_style=alert_color if flashing else MAGENTA,
+                 style=f'on {bg}', padding=(0,2))
+
+
+def footer_panel(model, args, sample, values, shown, stale, sim4le, bg):
+    # Full sample-to-sample cycle includes adapter waits and auxiliary reads.
+    # The first sample only has its own acquisition duration available.
+    cycle_ms = (sample.interval_ms if sample.interval_ms is not None else sample.duration_ms) if sample else None
+    perf = tr(f'{cycle_ms:.0f} ms/ciclo', f'{cycle_ms:.0f} ms/cycle') if cycle_ms is not None else tr('— ms/ciclo', '— ms/cycle')
+    footer = Text(perf + '  ·  ', style=MUTED, no_wrap=True, overflow='ellipsis')
+    footer.append('E', style=f'bold {GREEN}')
+    footer.append(tr(': averías  ·  ', ': faults  ·  '))
+    footer.append('C', style=f'bold {GREEN}')
+    footer.append(tr(': correcciones  ·  ', ': corrections  ·  '))
+    footer.append('Ctrl+C', style=f'bold {GREEN}')
+    footer.append(tr(' salir', ' exit'))
+    mode_label = (tr('DEMO · SIN COCHE', 'DEMO · NO CAR') + ' · ' + args.demo_ecu) if args.demo else mode_text(model.mode) + (' · '+profile_text(model.adapter_profile) if model.adapter_profile else '')
+    footer.append('\n')
+    if not args.demo and not shown:
+        version = tr('Versión ', 'Build ') + BUILD_DATE if BUILD_DATE else tr('Versión de desarrollo', 'Development build')
+        footer.append(version+' · ', style=f'bold {CYAN}')
+        footer.append(model.status, style=AMBER)
+    else:
+        voltage = (values.ecu_voltage_v if sim4le else sample.adapter_voltage_v if sample.adapter_voltage_status == 'ok' else None) if shown else None
+        voltage_text = f'{voltage:.1f} V' if voltage is not None else '— V'
+        footer.append(('ECU ' if sim4le else 'OBD ')+voltage_text+' · ', style=f'bold {CYAN}')
+        if not args.demo:
+            software_label = model.ecu_software or tr('no identificada', 'unidentified')
+            footer.append('SW '+software_label+' · ', style=f'bold {CYAN}')
+        footer.append(mode_label+' · '+model.status, style=AMBER if stale or args.demo else GREEN)
+    return Panel(footer, border_style='#334d6d', box=box.ROUNDED, style=f'on {bg}')
+
+
 def render(model, args, width=110, height=44, now=None):
     now = time.monotonic() if now is None else now
     with model.lock:
@@ -1966,9 +2037,7 @@ def render(model, args, width=110, height=44, now=None):
         flash = flashing and not args.no_flash and int(now*2)%2 == 0
         values = s.values(args.tick_us) if s else Measurements()
         sim4le = s is not None and s.ecu_family == 'SIM4LE'
-        high_retard = values.high_retard
-        alert_color = RED if high_retard else ORANGE
-        bg = ('#811c31' if high_retard else '#7d4315') if flash else BG
+        bg = ('#811c31' if values.high_retard else '#7d4315') if flash else BG
         layout = Layout()
         # Keep the menu shortcuts visible at the supported minimum height.
         layout.split_column(Layout(name='metrics', size=13),
@@ -1983,74 +2052,12 @@ def render(model, args, width=110, height=44, now=None):
         layout['rpm'].update(rpm_panel(model, values, shown, trace_width, bg))
         layout['load'].update(load_panel(model, values, shown, trace_width, bg))
         layout['inj'].update(injection_panel(model, values, shown, sim4le, trace_width, bg))
-        table = Table.grid(expand=True, padding=(0,2))
-        table.add_column(ratio=1)
-        correction = values.retard
-        indices = Table.grid(expand=True, padding=(0,2))
-        for _ in range(4):
-            indices.add_column(ratio=1)
-        row=[]
-        for i in range(4):
-            n=values.retard_degrees[i] if i < len(values.retard_degrees) else None
-            channel = ''
-            if n is not None:
-                separator = '\n' if width < 100 else ': '
-                channel = f'\nC{i+1}{separator}{n:.2f}°'
-            row.append(Text(channel if shown and n is not None else tr(f'CANAL {i+1}   —', f'CHANNEL {i+1}   —'),
-                            style=f'italic bold {MAGENTA}' if n and shown else MUTED))
-        indices.add_row(*row)
-        if model.count > 0:
-            table.add_column(width=max(12,len(str(model.count))+4), justify='right')
-            counter = Text(f'{model.count:04d}', style=f'bold {alert_color}', justify='center')
-            counter_box = Panel(counter, border_style=f'bold {alert_color}',
-                                box=box.HEAVY, padding=(0,1))
-            table.add_row(indices, counter_box)
-        else:
-            table.add_row(indices)
-        retard_line = Text(('' if model.count > 0 else '\n') + tr('Retardo de encendido: ', 'Ignition retard: '), style=MUTED)
-        retard_line.append(f'{correction:.2f}°' if shown and correction is not None else '—',
-                           style=f'bold {MAGENTA}')
-        body = [table,
-                Align.center(retard_line),
-                '',
-                spark(model.history['retard'],max(3,max(model.history['retard'],default=0)),
-                      max(20,width*2//3-6),height=max(6,height-33),color=MAGENTA,full=True)]
-        if model.events:
-            at,message=model.events[0]
-            body.append(Text(tr(f'\nÚltimo aviso hace {max(0,now-at):.1f} s · {message}', f'\nLast alert {max(0,now-at):.1f} s ago · {message}'),style=MUTED))
-        layout['knock'].update(Panel(Group(*body), title=Text(tr(' CONTROL DE PICADO ', ' KNOCK CONTROL '), style=f'bold {MAGENTA}'),
-            box=box.HEAVY if flashing else box.ROUNDED, border_style=alert_color if flashing else MAGENTA,
-            style=f'on {bg}', padding=(0,2)))
+        layout['knock'].update(knock_panel(model, values, shown, flashing, now, width, height, bg))
         layout['extras'].split_column(Layout(name='mixture',size=6), Layout(name='temps',size=4), Layout(name='advance',minimum_size=3))
         layout['mixture'].update(mixture_panel(values, shown, sim4le, width, bg))
         layout['temps'].update(temperatures_panel(values, shown, now, bg, no_flash=args.no_flash))
         layout['advance'].update(advance_panel(values, shown, height, bg))
-        # Full sample-to-sample cycle includes adapter waits and auxiliary reads.
-        # The first sample only has its own acquisition duration available.
-        cycle_ms = (s.interval_ms if s.interval_ms is not None else s.duration_ms) if s else None
-        perf = tr(f'{cycle_ms:.0f} ms/ciclo', f'{cycle_ms:.0f} ms/cycle') if cycle_ms is not None else tr('— ms/ciclo', '— ms/cycle')
-        footer = Text(perf + '  ·  ', style=MUTED, no_wrap=True, overflow='ellipsis')
-        footer.append('E', style=f'bold {GREEN}')
-        footer.append(tr(': averías  ·  ', ': faults  ·  '))
-        footer.append('C', style=f'bold {GREEN}')
-        footer.append(tr(': correcciones  ·  ', ': corrections  ·  '))
-        footer.append('Ctrl+C', style=f'bold {GREEN}')
-        footer.append(tr(' salir', ' exit'))
-        mode_label = (tr('DEMO · SIN COCHE', 'DEMO · NO CAR') + ' · ' + args.demo_ecu) if args.demo else mode_text(model.mode) + (' · '+profile_text(model.adapter_profile) if model.adapter_profile else '')
-        footer.append('\n')
-        if not args.demo and not shown:
-            version = tr('Versión ', 'Build ') + BUILD_DATE if BUILD_DATE else tr('Versión de desarrollo', 'Development build')
-            footer.append(version+' · ', style=f'bold {CYAN}')
-            footer.append(model.status, style=AMBER)
-        else:
-            voltage = (values.ecu_voltage_v if sim4le else s.adapter_voltage_v if s.adapter_voltage_status == 'ok' else None) if shown else None
-            voltage_text = f'{voltage:.1f} V' if voltage is not None else '— V'
-            footer.append(('ECU ' if sim4le else 'OBD ')+voltage_text+' · ', style=f'bold {CYAN}')
-            if not args.demo:
-                software_label = model.ecu_software or tr('no identificada', 'unidentified')
-                footer.append('SW '+software_label+' · ', style=f'bold {CYAN}')
-            footer.append(mode_label+' · '+model.status, style=AMBER if stale or args.demo else GREEN)
-        layout['foot'].update(Panel(footer, border_style='#334d6d', box=box.ROUNDED, style=f'on {bg}'))
+        layout['foot'].update(footer_panel(model, args, s, values, shown, stale, sim4le, bg))
         return layout
 
 
