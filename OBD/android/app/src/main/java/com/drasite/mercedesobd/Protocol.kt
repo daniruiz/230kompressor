@@ -7,7 +7,17 @@ fun monoMs(): Long = System.nanoTime() / 1_000_000
 
 fun Byte.u(): Int = toInt() and 255
 
-fun ByteArray.hex(): String = joinToString("") { "%02X".format(Locale.ROOT, it.u()) }
+private val HEX_DIGITS = "0123456789ABCDEF".toCharArray()
+
+/** Uppercase hex; a table lookup, as every logged exchange and SIM4LE row uses it. */
+fun ByteArray.hex(): String {
+    val chars = CharArray(size * 2)
+    forEachIndexed { i, byte ->
+        chars[i * 2] = HEX_DIGITS[byte.u() ushr 4]
+        chars[i * 2 + 1] = HEX_DIGITS[byte.u() and 15]
+    }
+    return String(chars)
+}
 
 fun unhex(s: String): ByteArray = s.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
 
