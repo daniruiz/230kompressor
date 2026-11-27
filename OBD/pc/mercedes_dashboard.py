@@ -1856,6 +1856,42 @@ def metric(title, value, unit, detail, color, fraction, trace, bg, *, bar_label=
                  border_style=color, box=box.ROUNDED, style=f'on {bg}', padding=(0,0))
 
 
+def rpm_panel(model, values, shown, trace_width, bg):
+    rpm = values.rpm or 0
+    return metric(tr('RÉGIMEN', 'ENGINE SPEED'), rpm_text(rpm) if shown and values.rpm is not None else '—', 'rpm',
+                  tr('0–6.500 rpm', '0–6,500 rpm'), CYAN, rpm/6500,
+                  spark(model.history['rpm'],6500,trace_width,color=CYAN), bg)
+
+
+def load_panel(model, values, shown, trace_width, bg):
+    load = values.load or 0
+    throttle = Text(tr('Mariposa ', 'Throttle '), style=MUTED)
+    throttle.append(f'{values.throttle_percent:.0f} %' if shown and values.throttle_percent is not None else '—', style=f'bold {AMBER}')
+    boost = Text('Boost ', style=MUTED)
+    boost.append(f'{values.bypass_percent:.0f} %' if shown and values.bypass_percent is not None else '—', style=f'bold {AMBER}')
+    load_text = Text(str(load) if shown and values.load is not None else '—', style=f'bold {AMBER}')
+    return metric(tr('CARGA INTERNA', 'INTERNAL LOAD'), '', '',
+                  boost, AMBER, load/values.load_maximum,
+                  spark(model.history['load'],values.load_maximum,trace_width,color=AMBER), bg,
+                  bar_label=throttle, bar_value=load_text,
+                  bar_width=max(1, min(20, trace_width-len(load_text.plain)-1)))
+
+
+def injection_panel(model, values, shown, sim4le, trace_width, bg):
+    duty = values.duty_percent or 0
+    duty_color = RED if shown and duty > 100 else AMBER if shown and duty >= 90 else GREEN
+    detail = (
+        (f'~{values.injection_ms:.2f} ms' + ('' if sim4le else
+            f' · {values.injection_raw} raw' if values.injection_raw is not None else ''))
+        if shown and values.injection_ms is not None else tr('Sin lectura de inyección', 'No injection reading')
+    )
+    return metric(tr('INYECCIÓN', 'INJECTION'),
+                  f'~{duty:.1f}' if shown and values.duty_percent is not None else '—', '%',
+                  detail, duty_color, duty/100,
+                  spark(model.history['duty'], max(100, max(model.history['duty'], default=100)),
+                        trace_width, color=duty_color), bg)
+
+
 def render(model, args, width=110, height=44, now=None):
     now = time.monotonic() if now is None else now
     with model.lock:
@@ -1878,39 +1914,11 @@ def render(model, args, width=110, height=44, now=None):
         if width < MIN_WIDTH or height < MIN_HEIGHT:
             return Panel(Text(tr(f'Amplía la terminal a {MIN_WIDTH} columnas × {MIN_HEIGHT} filas como mínimo.\n', f'Resize the terminal to at least {MIN_WIDTH} columns × {MIN_HEIGHT} rows.\n')+model.status, style=CYAN), style=f'on {bg}')
         shown = s is not None and not stale
-        rpm, load = values.rpm or 0, values.load or 0
         trace_width = width//3-2
         layout['metrics'].split_row(Layout(name='rpm'),Layout(name='load'),Layout(name='inj'))
-        layout['rpm'].update(metric(tr('RÉGIMEN', 'ENGINE SPEED'), rpm_text(rpm) if shown and values.rpm is not None else '—', 'rpm',
-            tr('0–6.500 rpm', '0–6,500 rpm'), CYAN, rpm/6500,
-            spark(model.history['rpm'],6500,trace_width,color=CYAN),bg))
-        throttle = Text(tr('Mariposa ', 'Throttle '), style=MUTED)
-        throttle.append(f'{values.throttle_percent:.0f} %' if shown and values.throttle_percent is not None else '—', style=f'bold {AMBER}')
-        boost = Text('Boost ', style=MUTED)
-        boost.append(f'{values.bypass_percent:.0f} %' if shown and values.bypass_percent is not None else '—', style=f'bold {AMBER}')
-        load_text = Text(str(load) if shown and values.load is not None else '—', style=f'bold {AMBER}')
-        layout['load'].update(metric(tr('CARGA INTERNA', 'INTERNAL LOAD'), '', '',
-            boost, AMBER, load/values.load_maximum,
-            spark(model.history['load'],values.load_maximum,trace_width,color=AMBER),bg,
-            bar_label=throttle, bar_value=load_text,
-            bar_width=max(1, min(20, trace_width-len(load_text.plain)-1))))
-        duty = values.duty_percent or 0
-        duty_color = RED if shown and duty > 100 else AMBER if shown and duty >= 90 else GREEN
-        detail = (
-            (f'~{values.injection_ms:.2f} ms' + ('' if sim4le else
-                f' · {values.injection_raw} raw' if values.injection_raw is not None else ''))
-            if shown and values.injection_ms is not None else tr('Sin lectura de inyección', 'No injection reading')
-        )
-        layout['inj'].update(metric(
-            tr('INYECCIÓN', 'INJECTION'),
-            f'~{duty:.1f}' if shown and values.duty_percent is not None else '—', '%',
-            detail, duty_color, duty/100,
-            spark(
-                model.history['duty'],
-                max(100, max(model.history['duty'], default=100)),
-                trace_width, color=duty_color
-            ), bg
-        ))
+        layout['rpm'].update(rpm_panel(model, values, shown, trace_width, bg))
+        layout['load'].update(load_panel(model, values, shown, trace_width, bg))
+        layout['inj'].update(injection_panel(model, values, shown, sim4le, trace_width, bg))
         table = Table.grid(expand=True, padding=(0,2))
         table.add_column(ratio=1)
         correction = values.retard
