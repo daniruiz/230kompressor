@@ -31,9 +31,11 @@ import java.io.File
 
 class MainActivity : Activity() {
     private companion object {
+        const val CONNECT_PERMISSION_REQUEST = 1
+        const val NOTIFICATION_PERMISSION_REQUEST = 2
+        const val ADAPTER_PERMISSIONS_REQUEST = 3
         const val EXPORT_LOGS_REQUEST = 1001
         const val ENABLE_BLUETOOTH_REQUEST = 1002
-        const val ADAPTER_PERMISSIONS_REQUEST = 3
     }
 
     private enum class BluetoothAction { CONNECT, AUTO_CONNECT }
@@ -253,7 +255,7 @@ class MainActivity : Activity() {
     private fun permission(action: BluetoothAction): Boolean {
         if (permitted()) return true
         pendingBluetoothAction = action
-        requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), 1)
+        requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), CONNECT_PERMISSION_REQUEST)
         return false
     }
 
@@ -263,24 +265,26 @@ class MainActivity : Activity() {
         grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == ADAPTER_PERMISSIONS_REQUEST) {
+        when (requestCode) {
             // The chooser checks the actual grants, including denial/cancellation.
-            completeAdapterRequest(pendingAdapterPermissions)
-        } else if (requestCode == 2) {
-            val pending = pendingNotificationStart
-            pendingNotificationStart = null
-            // Declining notifications does not prevent an explicitly started OBD session.
-            pending?.let { (demo, address, automatic) -> start(demo, address, automatic) }
-        } else if (requestCode == 1) {
-            val pending = pendingBluetoothAction
-            pendingBluetoothAction = null
-            if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
-                when (pending) {
-                    BluetoothAction.CONNECT -> connect()
-                    BluetoothAction.AUTO_CONNECT -> autoConnect()
-                    null -> Unit
-                }
-            } else model.notice(tr("Permiso Dispositivos cercanos denegado", "Nearby devices permission denied"))
+            ADAPTER_PERMISSIONS_REQUEST -> completeAdapterRequest(pendingAdapterPermissions)
+            NOTIFICATION_PERMISSION_REQUEST -> {
+                val pending = pendingNotificationStart
+                pendingNotificationStart = null
+                // Declining notifications does not prevent an explicitly started OBD session.
+                pending?.let { (demo, address, automatic) -> start(demo, address, automatic) }
+            }
+            CONNECT_PERMISSION_REQUEST -> {
+                val pending = pendingBluetoothAction
+                pendingBluetoothAction = null
+                if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+                    when (pending) {
+                        BluetoothAction.CONNECT -> connect()
+                        BluetoothAction.AUTO_CONNECT -> autoConnect()
+                        null -> Unit
+                    }
+                } else model.notice(tr("Permiso Dispositivos cercanos denegado", "Nearby devices permission denied"))
+            }
         }
     }
 
@@ -395,7 +399,7 @@ class MainActivity : Activity() {
             !prefs.getBoolean("notification_permission_asked", false)) {
             pendingNotificationStart = PendingStart(demo, address, automatic)
             prefs.edit().putBoolean("notification_permission_asked", true).apply()
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 2)
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTIFICATION_PERMISSION_REQUEST)
             return
         }
         if (runtime.start(demo, address, automatic)) {
