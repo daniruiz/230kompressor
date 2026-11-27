@@ -7,6 +7,7 @@ from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import mercedes_dashboard as dashboard
+from dashboard_sample import Sample
 from ecu_reader import DiagnosticError, LinkTimeout
 
 
@@ -21,8 +22,8 @@ class WorkerTests(unittest.TestCase):
             'adapter_profile', 'identify', 'start', 'read', 'recover', 'close',
         ], ecu_profile=None, ecu_software='test reader',
             ecu_identification_status='test', mode='test mode', adapter_profile='test link')
-        self.first = dashboard.Sample(1000, 1200, 70, (0, 0, 0, 0), at=10)
-        self.next = dashboard.Sample(1100, 1250, 75, (0, 0, 0, 0), at=10.1)
+        self.first = Sample(1000, 1200, 70, (0, 0, 0, 0), at=10)
+        self.next = Sample(1100, 1250, 75, (0, 0, 0, 0), at=10.1)
         self.reader.start.side_effect = lambda notice, reject, publish: publish(self.first)
         self.factory = Mock(return_value=self.reader)
 
