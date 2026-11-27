@@ -36,6 +36,11 @@ class LinkTimeout(DiagnosticError):
     pass
 
 
+def fault_code(first, second):
+    """SAE J2012 text for a two-byte trouble code, e.g. 01 71 -> P0171."""
+    return f'{"PCBU"[first >> 6]}{(first >> 4) & 3:X}{first & 15:X}{second:02X}'
+
+
 class EcuReader(Protocol):
     """An implementation owns protocol selection, timing and fallback decisions.
 

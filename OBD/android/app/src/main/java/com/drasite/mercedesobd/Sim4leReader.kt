@@ -119,10 +119,11 @@ class Sim4leReader(
         val payloads = Sim4leKwp.positives(command("03"), "03", "43", 7)
         val faults = payloads.flatMap { payload ->
             (1..5 step 2).mapNotNull { offset ->
-                val code = (payload[offset].u() shl 8) or payload[offset + 1].u()
-                if (code == 0 || code == 0xFFFF) null // Padding, or no SAE mapping.
-                else FaultCode("%c%01X%03X".format(Locale.ROOT, "PCBU"[code shr 14],
-                    (code shr 12) and 3, code and 0xFFF), null, payload.hex(), faultScope)
+                val first = payload[offset].u()
+                val second = payload[offset + 1].u()
+                val raw = (first shl 8) or second
+                if (raw == 0 || raw == 0xFFFF) null // Padding, or no SAE mapping.
+                else FaultCode(FaultCodes.code(first, second), null, payload.hex(), faultScope)
             }
         }.distinctBy { it.code }
         log.event("dtc_read", "ecu_family" to "SIM4LE", "scope" to faultScope,

@@ -3,13 +3,13 @@ import re
 import time
 
 if __package__:
-    from .ecu_reader import DiagnosticError, LinkTimeout
+    from .ecu_reader import DiagnosticError, LinkTimeout, fault_code
     from .dashboard_i18n import tr
     from .fuel_corrections import FuelCorrections, CorrectionMeasurements
     from .sim4le_kwp import positive_reply, positive_replies
     from .sim4le_measurements import decode_snapshot
 else:
-    from ecu_reader import DiagnosticError, LinkTimeout
+    from ecu_reader import DiagnosticError, LinkTimeout, fault_code
     from dashboard_i18n import tr
     from fuel_corrections import FuelCorrections, CorrectionMeasurements
     from sim4le_kwp import positive_reply, positive_replies
@@ -114,9 +114,8 @@ class Sim4leReader:
                 if raw in (0, 0xFFFF) or raw in seen:
                     continue  # Padding or a native fault without an OBD mapping.
                 seen.add(raw)
-                code = f'{"PCBU"[first >> 6]}{(first >> 4) & 3:X}{first & 15:X}{second:02X}'
-                faults.append(dict(code=code, status=None, scope=self.fault_scope,
-                                   raw=payload.hex().upper()))
+                faults.append(dict(code=fault_code(first, second), status=None,
+                                   scope=self.fault_scope, raw=payload.hex().upper()))
         self.journal.write('dtc_read', ecu_family='SIM4LE', scope=self.fault_scope,
                            codes=[f['code'] for f in faults],
                            records=[payload.hex().upper() for payload in frames])

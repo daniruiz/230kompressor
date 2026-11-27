@@ -52,7 +52,7 @@ from contextlib import contextmanager
 
 if __package__:
     from .build_version import APP_VERSION, BUILD_DATE
-    from .ecu_reader import EcuReader, DiagnosticError, NegativeResponse, LinkTimeout
+    from .ecu_reader import EcuReader, DiagnosticError, NegativeResponse, LinkTimeout, fault_code
     from .auto_reader import AutoReader
     from .ecu_preferences import EcuPreferences
     from .sim4le_log import EXTRA_FIELDS, snapshot_fields
@@ -66,7 +66,7 @@ if __package__:
     from .dashboard_i18n import tr, rpm_text, mode_text, profile_text, localized_arguments
 else:
     from build_version import APP_VERSION, BUILD_DATE
-    from ecu_reader import EcuReader, DiagnosticError, NegativeResponse, LinkTimeout
+    from ecu_reader import EcuReader, DiagnosticError, NegativeResponse, LinkTimeout, fault_code
     from auto_reader import AutoReader
     from ecu_preferences import EcuPreferences
     from sim4le_log import EXTRA_FIELDS, snapshot_fields
@@ -259,8 +259,7 @@ def decode_faults(reply):
         else:
             if len(f) != 58 or len(faults) >= 255:
                 raise DiagnosticError(tr('Registro de avería incompleto', 'Incomplete fault record'))
-            code = f'{"PCBU"[f[1] >> 6]}{(f[1] >> 4) & 3:X}{f[1] & 15:X}{f[2]:02X}'
-            faults.append(dict(code=code, status=f[3], raw=text))
+            faults.append(dict(code=fault_code(f[1], f[2]), status=f[3], raw=text))
     if not complete:
         raise DiagnosticError(tr('Falta el final de la lista de averías', 'Missing end of fault list'))
     return faults
