@@ -829,6 +829,11 @@ class Journal:
             raise
 
 
+def timing_gain_worthwhile(candidate_ms, reference_ms):
+    """A shorter timing must save both >=8 ms and >=3% against its 60 ms reference."""
+    return reference_ms-candidate_ms >= 8.0 and candidate_ms <= reference_ms*0.97
+
+
 class ELM:
     def __init__(self, port, baud, journal, stop, fast=True, repeat=False):
         try:
@@ -1194,15 +1199,7 @@ class ELM:
         fallback_count = self.timing_fallbacks
 
         def collect(count, values):
-            for index in range(count+1):
-                sample = self.acquire(mode)
-                publish(sample)
-                if self.timing_fallbacks != fallback_count or not self.fast:
-                    raise DiagnosticError(tr('Prueba cancelada tras recuperar la comunicación', 'Trial cancelled after recovering communication'))
-                if not math.isfinite(sample.duration_ms) or sample.duration_ms <= 0:
-                    raise DiagnosticError(tr('Duración de adquisición inválida durante la prueba', 'Invalid acquisition duration during trial'))
-                if index:
-                    values.append(sample.duration_ms)
+            self._collect_trial_durations(mode, publish, count, values, fallback_count)
 
         try:
             collect(3, results['baseline_ms'])
@@ -1218,7 +1215,7 @@ class ELM:
             control = statistics.median(results['control_ms'])
             trial = statistics.median(results['trial_ms'])
             reference = min(baseline, control)
-            accepted = reference-trial >= 8.0 and trial <= reference*0.97
+            accepted = timing_gain_worthwhile(trial, reference)
             if accepted:
                 self.at('STPTRQ 25')
                 self.adapter_p3_ms = 25
@@ -1260,19 +1257,7 @@ class ELM:
 
         def collect(gap, count, values):
             self.request_gap = gap
-            for index in range(count+1):
-                sample = self.acquire(mode)
-                publish(sample)
-                if (self.elm_timing_probe_disabled or self.timing_fallbacks != fallback_count
-                        or not self.fast):
-                    raise DiagnosticError(tr('Prueba cancelada tras recuperar la comunicación', 'Trial cancelled after recovering communication'))
-                if not math.isfinite(sample.duration_ms) or sample.duration_ms <= 0:
-                    raise DiagnosticError(tr('Duración de adquisición inválida durante la prueba', 'Invalid acquisition duration during trial'))
-                if index:
-                    values.append(sample.duration_ms)
-
-        def worthwhile(candidate, reference):
-            return reference-candidate >= 8.0 and candidate <= reference*0.97
+            self._collect_trial_durations(mode, publish, count, values, fallback_count)
 
         try:
             collect(0.060, 6, results['baseline_ms'])
@@ -1286,9 +1271,10 @@ class ELM:
             median_0 = statistics.median(results['trial_0_ms'])
             selected = 0.060
             selected_median = reference
-            if worthwhile(median_20, reference):
+            if timing_gain_worthwhile(median_20, reference):
                 selected, selected_median = 0.020, median_20
-            if worthwhile(median_0, reference) and (selected == 0.060 or worthwhile(median_0, median_20)):
+            if timing_gain_worthwhile(median_0, reference) and (
+                    selected == 0.060 or timing_gain_worthwhile(median_0, median_20)):
                 selected, selected_median = 0.000, median_0
             self.request_gap = selected
             self.host_gap_tuned = selected < 0.060
@@ -1318,6 +1304,23 @@ class ELM:
                                timing_basis='host_acquisition_including_wait_not_kline',
                                disabled=self.elm_timing_probe_disabled)
         notice(profile_text(self.adapter_profile) + tr(' · lectura preparada', ' · ready to read'))
+
+    def _collect_trial_durations(self, mode, publish, count, values, fallback_count):
+        """Publish count+1 acquisitions; keep each duration except the first.
+
+        The first cycle follows a local adapter command and is discarded. Any
+        transport fallback or lost response suffix cancels the timing trial.
+        """
+        for index in range(count+1):
+            sample = self.acquire(mode)
+            publish(sample)
+            if (self.elm_timing_probe_disabled or self.timing_fallbacks != fallback_count
+                    or not self.fast):
+                raise DiagnosticError(tr('Prueba cancelada tras recuperar la comunicación', 'Trial cancelled after recovering communication'))
+            if not math.isfinite(sample.duration_ms) or sample.duration_ms <= 0:
+                raise DiagnosticError(tr('Duración de adquisición inválida durante la prueba', 'Invalid acquisition duration during trial'))
+            if index:
+                values.append(sample.duration_ms)
 
     def _read_single_frame(self, payload, decode):
         """Known single-frame reads may finish without the ELM's final timeout.

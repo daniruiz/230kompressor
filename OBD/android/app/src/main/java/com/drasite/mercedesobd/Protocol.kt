@@ -657,18 +657,8 @@ class Elm(
             "reason" to null,
         )
 
-        fun collect(count: Int, values: MutableList<Double>) {
-            repeat(count + 1) { index ->
-                val sample = acquire(true)
-                publish(sample)
-                if (fallbacks != fallbackCount || !fast)
-                    throw DiagnosticException(tr("Prueba cancelada tras recuperar la comunicación", "Trial cancelled after recovering communication"))
-                if (!sample.acquisitionMs.isFinite() || sample.acquisitionMs <= 0)
-                    throw DiagnosticException(tr("Duración de adquisición inválida durante la prueba", "Invalid acquisition duration during trial"))
-                // Exclude the first request after each local adapter command.
-                if (index > 0) values.add(sample.acquisitionMs)
-            }
-        }
+        fun collect(count: Int, values: MutableList<Double>) =
+            collectTrialDurations(count, values, publish, fallbackCount)
 
         try {
             collect(3, baseline)
@@ -685,7 +675,7 @@ class Elm(
             val last = median(control)
             val candidate = median(trial)
             val reference = minOf(base, last)
-            val accept = reference - candidate >= 8.0 && candidate <= reference * .97
+            val accept = worthwhile(candidate, reference)
             if (accept) {
                 at("STPTRQ 25")
                 p3Ms = 25
@@ -748,19 +738,8 @@ class Elm(
 
         fun collect(waitMs: Long, count: Int, values: MutableList<Double>) {
             gap = waitMs
-            repeat(count + 1) { index ->
-                val sample = acquire(true)
-                publish(sample)
-                if (elmTimingProbeDisabled || fallbacks != fallbackCount || !fast)
-                    throw DiagnosticException(tr("Prueba cancelada tras recuperar la comunicación", "Trial cancelled after recovering communication"))
-                if (!sample.acquisitionMs.isFinite() || sample.acquisitionMs <= 0)
-                    throw DiagnosticException(tr("Duración de adquisición inválida durante la prueba", "Invalid acquisition duration during trial"))
-                if (index > 0) values.add(sample.acquisitionMs)
-            }
+            collectTrialDurations(count, values, publish, fallbackCount)
         }
-
-        fun worthwhile(candidate: Double, reference: Double) =
-            reference - candidate >= 8.0 && candidate <= reference * .97
 
         try {
             collect(60, 6, baseline)
@@ -826,6 +805,31 @@ class Elm(
         }
         notice(I18n.profile(profile) + tr(" · lectura preparada", " · ready to read"))
     }
+
+    /** Publish count + 1 grouped samples; keep each duration except the first.
+     * The first cycle follows a local adapter command and is discarded. Any
+     * transport fallback or lost response suffix cancels the timing trial.
+     */
+    private fun collectTrialDurations(
+        count: Int,
+        values: MutableList<Double>,
+        publish: (Sample) -> Unit,
+        fallbackCount: Int,
+    ) {
+        repeat(count + 1) { index ->
+            val sample = acquire(true)
+            publish(sample)
+            if (elmTimingProbeDisabled || fallbacks != fallbackCount || !fast)
+                throw DiagnosticException(tr("Prueba cancelada tras recuperar la comunicación", "Trial cancelled after recovering communication"))
+            if (!sample.acquisitionMs.isFinite() || sample.acquisitionMs <= 0)
+                throw DiagnosticException(tr("Duración de adquisición inválida durante la prueba", "Invalid acquisition duration during trial"))
+            if (index > 0) values.add(sample.acquisitionMs)
+        }
+    }
+
+    // A shorter timing must save both >=8 ms and >=3% against its 60 ms reference.
+    private fun worthwhile(candidate: Double, reference: Double) =
+        reference - candidate >= 8.0 && candidate <= reference * .97
 
     private fun median(values: List<Double>): Double {
         val sorted = values.sorted()
