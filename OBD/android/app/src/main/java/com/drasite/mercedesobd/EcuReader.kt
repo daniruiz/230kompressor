@@ -98,7 +98,7 @@ class Me21Reader(wire: Wire, private val log: Events) : EcuReader {
         if (group && consecutive >= 3) {
             elm.verifyLink()
             group = false
-            log.event("fallback", "reason" to tr("3 errores de grupo; RPM individual válida", "3 errors de grupo; RPM individual válida"))
+            log.event("fallback", "reason" to tr("3 errores de grupo; RPM individual válida", "3 group errors; individual RPM valid"))
             return 0
         }
         if (consecutive >= 5)
