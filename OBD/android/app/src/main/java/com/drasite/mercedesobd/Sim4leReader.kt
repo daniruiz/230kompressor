@@ -14,8 +14,8 @@ class Sim4leReader(
         private set
     override var ecuIdentificationStatus = "pending"
         private set
-    override val mode get() = if (ecuSoftware == "6577815114--")
-        "SIM4LE · 2101 · 5114 experimental" else "SIM4LE · 2101"
+    // Like the PC reader, flag the provisional layout from the validated response length.
+    override val mode get() = "SIM4LE · 2101" + if (snapshotSize == 171) " · 171 experimental" else ""
     override val transportProfile get() = "KWP · ${gap} ms"
     override val faultScope = "confirmed_obd"
     private var snapshotSize: Int? = null
