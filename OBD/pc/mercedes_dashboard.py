@@ -1892,6 +1892,70 @@ def injection_panel(model, values, shown, sim4le, trace_width, bg):
                         trace_width, color=duty_color), bg)
 
 
+def mixture_panel(values, shown, sim4le, width, bg):
+    mixture = Table.grid(expand=True, padding=(0,1))
+    mixture.add_column(style=MUTED, no_wrap=True)
+    mixture.add_column(justify='right', no_wrap=True)
+    for label,value in zip(('STFT','LTFT'),values.trims_percent):
+        mixture.add_row(label, Text(f'{value:+.2f} %' if shown and value is not None else '—',
+                                    style=f'bold {GREEN}'))
+    if sim4le:
+        map_text = f'{values.map_kpa:.0f}' if shown and values.map_kpa is not None else '—'
+        precision = 0 if width < 100 else 1
+        maf_text = f'{values.maf_g_s:.{precision}f}' if shown and values.maf_g_s is not None else '—'
+        flow = f'{map_text}kPa/{maf_text}g/s' if width < 100 else f'{map_text} kPa · {maf_text} g/s'
+        mixture.add_row('MAP/MAF', Text(flow, style=f'bold {CYAN}'))
+    else:
+        maf = (('≥' if values.maf_at_limit else '~') + f'{values.maf_g_s:.1f} g/s'
+               if shown and values.maf_g_s is not None else '—')
+        mixture.add_row('MAF' if width < 100 else tr('Caudalímetro', 'Airflow'), Text(maf, style=f'bold {CYAN}'))
+    oxygen_label = tr('rico', 'rich') if values.oxygen_rich else tr('pobre', 'lean')
+    oxygen = f'{values.oxygen_v:.3f} V' if shown and values.oxygen_v is not None else '—'
+    if shown and values.oxygen_v is not None and values.oxygen_rich is not None:
+        oxygen = f'{oxygen_label} {values.oxygen_v:.3f}V' if width < 100 else f'{oxygen_label} · {oxygen}'
+    mixture.add_row('λ' if width < 100 else tr('Sonda λ', 'O₂ sensor'), Text(oxygen, style=f'bold {AMBER}'))
+    return Panel(mixture, title=tr('MEZCLA', 'MIXTURE'), border_style=GREEN,
+                 box=box.ROUNDED, style=f'on {bg}')
+
+
+def temperatures_panel(values, shown, now, bg, no_flash=False):
+    temperatures = Table.grid(expand=True, padding=(0,1))
+    temperatures.add_column(style=MUTED)
+    temperatures.add_column(justify='right')
+    hot_temperatures = tuple(shown and TemperatureAlerts.is_hot(value, limit)
+                             for value, limit in zip(values.temperatures_c,
+                             (TemperatureAlerts.MOTOR_LIMIT, TemperatureAlerts.INTAKE_LIMIT)))
+    temperature_color = RED if any(hot_temperatures) else AMBER
+    temperature_bg = '#811c31' if any(hot_temperatures) and not no_flash and int(now*4)%2 == 0 else bg
+    for label,value,hot in zip((tr('ADMISIÓN', 'INTAKE'),tr('REFRIGERANTE', 'COOLANT')),
+                               reversed(values.temperatures_c),reversed(hot_temperatures)):
+        temperatures.add_row(label, Text(f'{value:g} °C' if shown and value is not None else '—',
+                                        style=f'bold {RED if hot else AMBER}'))
+    return Panel(temperatures, title=tr('TEMPERATURAS', 'TEMPERATURES'), border_style=temperature_color,
+                 box=box.ROUNDED, style=f'on {temperature_bg}')
+
+
+def advance_panel(values, shown, height, bg):
+    adv = values.advance_degrees if shown else None
+    advance_text = Text(f'{adv:+5.1f}°' if adv is not None else '—',
+                        style=f'bold {CYAN}', justify='center')
+    advance_bar = bar(abs(adv), 40, 24 if height > 36 else 15, color=CYAN) if adv is not None else Text('─'*24, style=MUTED)
+    if adv is None:
+        direction = tr('Sin lectura actual', 'No current reading')
+    elif adv > 0:
+        direction = tr('antes del PMS', 'before TDC')
+    elif adv < 0:
+        direction = tr('después del PMS', 'after TDC')
+    else:
+        direction = tr('en el PMS', 'at TDC')
+    content = (Group(Align.center(advance_text), Align.center(advance_bar),
+                     Align.center(Text(direction, style=MUTED)))
+               if height > 36 else advance_text + ' ' + advance_bar)
+    return Panel(Align.center(content, vertical='middle'),
+                 title=Text(tr('AVANCE DE ENCENDIDO', 'IGNITION ADVANCE'), style=f'bold {CYAN}'), border_style=CYAN,
+                 box=box.ROUNDED, style=f'on {bg}', padding=(0,1))
+
+
 def render(model, args, width=110, height=44, now=None):
     now = time.monotonic() if now is None else now
     with model.lock:
@@ -1957,55 +2021,10 @@ def render(model, args, width=110, height=44, now=None):
         layout['knock'].update(Panel(Group(*body), title=Text(tr(' CONTROL DE PICADO ', ' KNOCK CONTROL '), style=f'bold {MAGENTA}'),
             box=box.HEAVY if flashing else box.ROUNDED, border_style=alert_color if flashing else MAGENTA,
             style=f'on {bg}', padding=(0,2)))
-        mixture = Table.grid(expand=True, padding=(0,1))
-        mixture.add_column(style=MUTED, no_wrap=True)
-        mixture.add_column(justify='right', no_wrap=True)
-        for label,value in zip(('STFT','LTFT'),values.trims_percent):
-            mixture.add_row(label, Text(f'{value:+.2f} %' if shown and value is not None else '—',
-                                        style=f'bold {GREEN}'))
-        maf = (('≥' if values.maf_at_limit else '~') + f'{values.maf_g_s:.1f} g/s'
-               if shown and values.maf_g_s is not None else '—')
-        if sim4le:
-            map_text = f'{values.map_kpa:.0f}' if shown and values.map_kpa is not None else '—'
-            precision = 0 if width < 100 else 1
-            maf_text = f'{values.maf_g_s:.{precision}f}' if shown and values.maf_g_s is not None else '—'
-            flow = f'{map_text}kPa/{maf_text}g/s' if width < 100 else f'{map_text} kPa · {maf_text} g/s'
-            mixture.add_row('MAP/MAF', Text(flow, style=f'bold {CYAN}'))
-        else:
-            mixture.add_row('MAF' if width < 100 else tr('Caudalímetro', 'Airflow'), Text(maf, style=f'bold {CYAN}'))
-        oxygen_label = tr('rico', 'rich') if values.oxygen_rich else tr('pobre', 'lean')
-        oxygen = f'{values.oxygen_v:.3f} V' if shown and values.oxygen_v is not None else '—'
-        if shown and values.oxygen_v is not None and values.oxygen_rich is not None:
-            oxygen = f'{oxygen_label} {values.oxygen_v:.3f}V' if width < 100 else f'{oxygen_label} · {oxygen}'
-        mixture.add_row('λ' if width < 100 else tr('Sonda λ', 'O₂ sensor'), Text(oxygen, style=f'bold {AMBER}'))
-        temperatures = Table.grid(expand=True, padding=(0,1))
-        temperatures.add_column(style=MUTED)
-        temperatures.add_column(justify='right')
-        hot_temperatures = tuple(shown and TemperatureAlerts.is_hot(value, limit)
-                                for value, limit in zip(values.temperatures_c,
-                                (TemperatureAlerts.MOTOR_LIMIT, TemperatureAlerts.INTAKE_LIMIT)))
-        temperature_color = RED if any(hot_temperatures) else AMBER
-        temperature_bg = '#811c31' if any(hot_temperatures) and not args.no_flash and int(now*4)%2 == 0 else bg
-        for label,value,hot in zip((tr('ADMISIÓN', 'INTAKE'),tr('REFRIGERANTE', 'COOLANT')),
-                                   reversed(values.temperatures_c),reversed(hot_temperatures)):
-            temperatures.add_row(label, Text(f'{value:g} °C' if shown and value is not None else '—',
-                                            style=f'bold {RED if hot else AMBER}'))
         layout['extras'].split_column(Layout(name='mixture',size=6), Layout(name='temps',size=4), Layout(name='advance',minimum_size=3))
-        layout['mixture'].update(Panel(mixture, title=tr('MEZCLA', 'MIXTURE'), border_style=GREEN,
-                                       box=box.ROUNDED, style=f'on {bg}'))
-        layout['temps'].update(Panel(temperatures, title=tr('TEMPERATURAS', 'TEMPERATURES'), border_style=temperature_color,
-                                     box=box.ROUNDED, style=f'on {temperature_bg}'))
-        adv = values.advance_degrees if shown else None
-        advance_text = Text(f'{adv:+5.1f}°' if adv is not None else '—',
-                            style=f'bold {CYAN}', justify='center')
-        advance_bar = bar(abs(adv), 40, 24 if height > 36 else 15, color=CYAN) if adv is not None else Text('─'*24, style=MUTED)
-        direction = (tr('antes del PMS', 'before TDC') if adv > 0 else tr('después del PMS', 'after TDC') if adv < 0 else tr('en el PMS', 'at TDC')) if adv is not None else tr('Sin lectura actual', 'No current reading')
-        layout['advance'].update(Panel(Align.center(Group(Align.center(advance_text),
-                                                          Align.center(advance_bar),
-                                                          Align.center(Text(direction, style=MUTED))) if height > 36 else advance_text + ' ' + advance_bar,
-                                                    vertical='middle'),
-            title=Text(tr('AVANCE DE ENCENDIDO', 'IGNITION ADVANCE'), style=f'bold {CYAN}'), border_style=CYAN,
-            box=box.ROUNDED, style=f'on {bg}', padding=(0,1)))
+        layout['mixture'].update(mixture_panel(values, shown, sim4le, width, bg))
+        layout['temps'].update(temperatures_panel(values, shown, now, bg, no_flash=args.no_flash))
+        layout['advance'].update(advance_panel(values, shown, height, bg))
         # Full sample-to-sample cycle includes adapter waits and auxiliary reads.
         # The first sample only has its own acquisition duration available.
         cycle_ms = (s.interval_ms if s.interval_ms is not None else s.duration_ms) if s else None
