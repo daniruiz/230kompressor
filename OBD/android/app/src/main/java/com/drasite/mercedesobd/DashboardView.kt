@@ -99,15 +99,7 @@ class DashboardView(context: Context, private val model: Model) : View(context) 
         val targetPosition = if (showTemperatures) 1f else 0f
         if (temperaturesPage == showTemperatures && pagePosition == targetPosition) return
         temperaturesPage = showTemperatures
-        contentDescription = if (temperaturesPage)
-            tr(
-                "MercedesOBD: temperaturas de motor y admisión, control de picado",
-                "MercedesOBD: engine and intake temperatures, knock control"
-            )
-        else tr(
-            "MercedesOBD: RPM, carga, inyección, correcciones y mezcla",
-            "MercedesOBD: RPM, load, injection, corrections and mixture"
-        )
+        contentDescription = pageDescription(showTemperatures)
         pageAnimator?.cancel()
         pageAnimator = ValueAnimator.ofFloat(pagePosition, targetPosition).apply {
             duration = 280L
@@ -119,6 +111,12 @@ class DashboardView(context: Context, private val model: Model) : View(context) 
             start()
         }
     }
+
+    private fun pageDescription(temperatures: Boolean) = if (temperatures)
+        tr("MercedesOBD: temperaturas de motor y admisión, control de picado",
+            "MercedesOBD: engine and intake temperatures, knock control")
+    else tr("MercedesOBD: RPM, carga, inyección, correcciones y mezcla",
+        "MercedesOBD: RPM, load, injection, corrections and mixture")
 
     override fun onDetachedFromWindow() {
         pageAnimator?.cancel()
@@ -144,10 +142,8 @@ class DashboardView(context: Context, private val model: Model) : View(context) 
         textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12f, resources.displayMetrics)
         textAlign = Paint.Align.LEFT
     }
-    private val footerLineHeightPx: Float
-        get() = footerPaint.fontMetrics.let { it.bottom - it.top }
     private val footerTextHeightPx: Float
-        get() = footerLineHeightPx
+        get() = footerPaint.fontMetrics.let { it.bottom - it.top }
     private var canvasScaleX = 1f
     private var canvasScaleY = 1f
     private var textScale = 1f
@@ -162,11 +158,7 @@ class DashboardView(context: Context, private val model: Model) : View(context) 
         }
 
     init {
-        contentDescription =
-            tr(
-                "MercedesOBD: RPM, carga, inyección, correcciones y mezcla",
-                "MercedesOBD: RPM, load, injection, corrections and mixture"
-            )
+        contentDescription = pageDescription(temperatures = false)
         isFocusable = true
     }
 
