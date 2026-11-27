@@ -1801,7 +1801,8 @@ def spark(values, ceiling, width=48, height=7, color=None, full=False):
     if tail:
         # Display-only extension: acquisition, history and logs remain untouched.
         tail.extend([tail[-1]]*2)
-    fill = set()
+    # Each pixel column is filled from its curve point down; pixels_h leaves it empty.
+    curve_tops = [pixels_h]*pixels_w
     if tail and ceiling > 0:
         for x in range(pixels_w):
             position = x*(len(tail)-1)/(pixels_w-1) if pixels_w > 1 else len(tail)-1
@@ -1810,33 +1811,30 @@ def spark(values, ceiling, width=48, height=7, color=None, full=False):
             fraction = position-left
             value = tail[left]*(1-fraction)+tail[right]*fraction
             y_from_bottom = min(pixels_h-1,max(0,round(value/ceiling*(pixels_h-1))))
-            curve_y = pixels_h-1-y_from_bottom
-            fill.update((x,y) for y in range(curve_y,pixels_h))
+            curve_tops[x] = pixels_h-1-y_from_bottom
     # Braille dot bit positions, indexed [row][column].
     bit = ((0,3),(1,4),(2,5),(6,7))
-    lines=[]
-    styled = Text()
+    lines = []
     for cell_y in range(height):
-        if color:
-            # Outline and fill share the same row color and bold styling.
-            level = 1-cell_y/(height-1) if height > 1 else 0
-            row_color = gradient_color(color, level)
-        line=[]
+        line = []
         for cell_x in range(width):
-            mask=0
+            mask = 0
             for dy in range(4):
                 for dx in range(2):
-                    pixel = (cell_x*2+dx,cell_y*4+dy)
-                    if pixel in fill:
+                    if cell_y*4+dy >= curve_tops[cell_x*2+dx]:
                         mask |= 1 << bit[dy][dx]
-            char = chr(0x2800+mask)
-            line.append(char)
-            if color:
-                styled.append(char, style=f'bold {row_color}')
+            line.append(chr(0x2800+mask))
         lines.append(''.join(line))
-        if color and cell_y < height-1:
+    if not color:
+        return '\n'.join(lines)
+    styled = Text()
+    for cell_y, line in enumerate(lines):
+        # Outline and fill share the same row color and bold styling.
+        level = 1-cell_y/(height-1) if height > 1 else 0
+        styled.append(line, style=f'bold {gradient_color(color, level)}')
+        if cell_y < height-1:
             styled.append('\n')
-    return styled if color else '\n'.join(lines)
+    return styled
 
 
 def metric(title, value, unit, detail, color, fraction, trace, bg, *, bar_label=None,
