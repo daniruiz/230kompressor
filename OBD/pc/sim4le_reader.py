@@ -3,13 +3,13 @@ import re
 import time
 
 if __package__:
-    from .ecu_reader import DiagnosticError, LinkTimeout, fault_code
+    from .ecu_reader import DiagnosticError, fault_code
     from .dashboard_i18n import tr
     from .fuel_corrections import FuelCorrections, CorrectionMeasurements
     from .sim4le_kwp import positive_reply, positive_replies
     from .sim4le_measurements import decode_snapshot
 else:
-    from ecu_reader import DiagnosticError, LinkTimeout, fault_code
+    from ecu_reader import DiagnosticError, fault_code
     from dashboard_i18n import tr
     from fuel_corrections import FuelCorrections, CorrectionMeasurements
     from sim4le_kwp import positive_reply, positive_replies
