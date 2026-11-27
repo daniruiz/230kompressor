@@ -105,5 +105,48 @@ class StartupTimingTests(unittest.TestCase):
             self.assertEqual(self.elm.fast, not conservative)
 
 
+class AuxiliaryTimingTests(unittest.TestCase):
+    def reader(self, reply='63009C0C0000'):
+        elm = ELM.__new__(ELM)
+        elm.adapter_p3, elm.adapter_p3_ms = True, 25
+        elm.fast, elm.repeat, elm.p4_fast = True, True, True
+        elm.host_gap_tuned = elm.host_gap_probing = False
+        elm.elm_timing_probe_disabled = False
+        elm.timing_fallbacks = 0
+        elm.request_gap = 0
+        elm.is_stn = True
+        elm.journal = Mock()
+        elm.at = Mock()
+        elm.command = Mock(return_value=reply)
+        return elm
+
+    def test_ram_read_preserves_validated_group_timing(self):
+        elm = self.reader()
+        elm.query('23009C0C')
+        self.assertEqual([c.args[0] for c in elm.at.call_args_list], ['STPTRQ 60', 'STPTRQ 25'])
+        self.assertEqual((elm.adapter_p3_ms, elm.request_gap, elm.timing_fallbacks), (25, 0, 0))
+        self.assertTrue(elm.p4_fast)
+        elm.at.reset_mock()
+        elm.query('2A0101')
+        elm.at.assert_not_called()
+
+    def test_timeout_does_not_send_restoration_commands(self):
+        elm = self.reader()
+        elm.command.side_effect = LinkTimeout('lost prompt')
+        with self.assertRaises(LinkTimeout):
+            elm.query('23009C0C')
+        elm.at.assert_called_once_with('STPTRQ 60')
+        self.assertEqual(elm.adapter_p3_ms, 60)
+
+    def test_suffix_rejection_keeps_real_fallback(self):
+        elm = self.reader()
+        elm.command.side_effect = ['?', '63009C0C0000']
+        elm.query('23009C0C')
+        self.assertFalse(elm.adapter_p3)
+        self.assertFalse(elm.fast)
+        self.assertEqual(elm.timing_fallbacks, 1)
+        self.assertNotIn('STPTRQ 25', [c.args[0] for c in elm.at.call_args_list])
+
+
 if __name__ == '__main__':
     unittest.main()

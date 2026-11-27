@@ -249,9 +249,19 @@ class Elm(
     }
 
     fun query(payload: String, optimized: Boolean = true): String {
-        // The shorter STN gap is validated only for the fixed polling group.
-        if (p3 && (p3Ms ?: 60L) < 60L && payload != "2A0101")
-            rollback(tr("Consulta fuera del grupo", "Request outside the group"))
+        // Pause group-only P3 timing without discarding the validated profile.
+        if (p3 && (p3Ms ?: 60L) < 60L && payload != "2A0101") {
+            val previousP3 = p3Ms!!
+            val previousFallbacks = fallbacks
+            at("STPTRQ 60")
+            p3Ms = 60
+            val reply = query(payload, optimized)
+            if (p3 && fast && fallbacks == previousFallbacks) {
+                at("STPTRQ $previousP3")
+                p3Ms = previousP3
+            }
+            return reply
+        }
         fun request() = payload + if (fast && optimized) " 1" else ""
         var reply = command(request())
         if (reply.trim() == "?" && fast && optimized) {

@@ -980,9 +980,18 @@ class ELM:
                            elapsed_ms=(ended-started)*1000)
 
     def query(self, payload, optimized=True, allow_repeat=True):
-        # The shorter STN gap is validated only for the fixed polling group.
+        # Pause the group-only P3 optimisation for auxiliary requests. A valid
+        # RAM read is not a transport failure and must not discard the profile.
         if self.adapter_p3 and self.adapter_p3_ms < 60 and payload != '2A0101':
-            self.restore_transport(tr('Consulta fuera del grupo', 'Request outside the group'))
+            previous_p3 = self.adapter_p3_ms
+            fallbacks = self.timing_fallbacks
+            self.at('STPTRQ 60')
+            self.adapter_p3_ms = 60
+            reply = self.query(payload, optimized, allow_repeat)
+            if self.adapter_p3 and self.fast and self.timing_fallbacks == fallbacks:
+                self.at(f'STPTRQ {previous_p3}')
+                self.adapter_p3_ms = previous_p3
+            return reply
         command = payload + ' 1' if self.fast and optimized else payload
         reply = self.command(command, allow_repeat=optimized and allow_repeat)
         if reply.strip() == '?' and command != payload:
