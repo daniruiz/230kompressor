@@ -26,6 +26,7 @@ class Sim4leReader:
         self.ecu_software = None
         self.ecu_identification_status = 'pending'
         self.latest = None
+        self.snapshot_size = None
         self.suffix = not args.conservative
 
     @property
@@ -82,7 +83,7 @@ class Sim4leReader:
         ended = time.monotonic()
         self.latest = decode_snapshot(payload, at=ended, duration_ms=(ended - started) * 1000)
         size = len(self.latest.ecu_raw)
-        if getattr(self, 'snapshot_size', None) != size:
+        if self.snapshot_size != size:
             self.snapshot_size = size
             self.ecu_identification_status = ('provisional_171_prefix_offsets' if size == 171
                                               else '178_byte_layout')
