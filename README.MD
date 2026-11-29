@@ -36,7 +36,7 @@ The project focuses on the Bosch ME2.1-equipped M111 Kompressor engines found in
 | [Tuned reference binary](230k_ME21.BIN) | The project's modified calibration for studying changes. |
 | [Text hex dump](230k_ME21.BIN.XXD) | A text representation of the tuned binary for reviewing changes. |
 | [Map comparison images](tables/) | Rendered calibration tables grouped for comparison between binaries. |
-| [Checksum tool](me21_checksum.py) | Verify and correct the two calibration checksums implemented by the script. |
+| [Checksum tool](me21_checksum.py) | Verify and correct all 16 ROM checksums, including code and calibration blocks. |
 
 ### ECU software versions and available definitions
 
@@ -215,7 +215,9 @@ After modifications, the checksum should normally be corrected, but I just found
 
 ## Python tools
 
-### Verify and correct calibration checksums
+### Verify and correct ROM checksums
+
+Apply all desired patches first, then run the checksum tool on the resulting BIN. The XDF patches do not modify checksums. The tool detects the firmware's block lengths and rejects unsupported layouts.
 
 Verify a file without modifying it:
 
