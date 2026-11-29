@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<XDFFORMAT version="1.80">
+  <XDFHEADER>
+    <flags>0x1</flags>
+    <fileversion>1.0</fileversion>
+    <deftitle>ME2.1 SW404 - Bank 1 / fuel 1 / ignition 1</deftitle>
+    <description>Experimental; offline validated, not vehicle tested. SW114.235404.04 256 KiB only. Forces bank 1 and first fuel/partial/WOT maps. Calibration edits allowed; requires matching original patch-site bytes. Apply the single combined patch to a backup. Do not force application if base bytes differ. After applying all patches, run me21_checksum.py to correct all ROM checksums.</description>
+    <BASEOFFSET offset="0" subtract="0" />
+    <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
+    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x40000" regioncolor="0x0" regionflags="0x0" name="SW404 256 KiB" desc="" />
+  </XDFHEADER>
+  <XDFPATCH uniqueid="0x4041">
+    <title>Force bank 1 + fuel 1 + partial/WOT ignition 1 (SW404 only)</title>
+    <XDFPATCHENTRY name="All coding keys and default select bank 1" address="0xd6aa" datasize="0x6" patchdata="010101010101" basedata="0D0C0C010101" />
+    <XDFPATCHENTRY name="Partial ignition alternative points to table 1" address="0x15906" datasize="0x4" patchdata="E6F11876" basedata="E6F11877" />
+    <XDFPATCHENTRY name="WOT ignition alternative points to table 1" address="0x15920" datasize="0x4" patchdata="E6F11878" basedata="E6F19878" />
+    <XDFPATCHENTRY name="Fuel alternative 2 points to table 1" address="0x23f46" datasize="0x4" patchdata="E6F1B068" basedata="E6F1B069" />
+    <XDFPATCHENTRY name="Fuel alternative 3 points to table 1" address="0x23f52" datasize="0x4" patchdata="E6F1B068" basedata="E6F1B06A" />
+  </XDFPATCH>
+</XDFFORMAT>
