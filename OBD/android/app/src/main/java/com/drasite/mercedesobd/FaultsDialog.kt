@@ -90,8 +90,18 @@ internal class FaultsDialog(
                 setPadding(panel.dp(14), panel.dp(10), panel.dp(14), panel.dp(10))
                 background = panel.background(Color.rgb(21, 38, 58))
             }
-            row.addView(panel.text(code.code, 23f, DialogPanel.AMBER, true), LinearLayout.LayoutParams(0, -2, 1f))
-            row.addView(panel.text(code.statusLabel(), 14f, DialogPanel.MUTED))
+            row.orientation = LinearLayout.VERTICAL
+            val heading = LinearLayout(activity).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(panel.text(code.code, 23f, DialogPanel.AMBER, true), LinearLayout.LayoutParams(0, -2, 1f))
+                addView(panel.text(code.statusLabel(), 14f, DialogPanel.MUTED))
+            }
+            row.addView(heading, LinearLayout.LayoutParams(-1, -2))
+            Me21FaultDescriptions.description(code.code, code.scope)?.let {
+                row.addView(panel.text(it, 15f, DialogPanel.MUTED), LinearLayout.LayoutParams(-1, -2).apply {
+                    topMargin = panel.dp(4)
+                })
+            }
             rows.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = panel.dp(8) })
         }
         panel.content.addView(ScrollView(activity).apply { addView(rows) }, LinearLayout.LayoutParams(-1, 0, 1f))

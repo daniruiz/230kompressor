@@ -58,6 +58,7 @@ if __package__:
                                     ecu_voltage_est, injection_metrics)
     from .demo_samples import demo_sample, demo_corrections
     from .measurements import Measurements
+    from .fault_descriptions import fault_description
     from .temperature_alerts import TemperatureAlerts
     from .dashboard_i18n import tr, rpm_text, mode_text, profile_text, localized_arguments
 else:
@@ -71,6 +72,7 @@ else:
                                    ecu_voltage_est, injection_metrics)
     from demo_samples import demo_sample, demo_corrections
     from measurements import Measurements
+    from fault_descriptions import fault_description
     from temperature_alerts import TemperatureAlerts
     from dashboard_i18n import tr, rpm_text, mode_text, profile_text, localized_arguments
 
@@ -296,7 +298,7 @@ class FaultMenu:
             return 17
         if self.result_status == 'error':
             return 21
-        return max(17, min(21, 14 + len(self.faults or []))) if self.result_status == 'read' else 17
+        return max(19, min(25, 16 + 3 * len(self.faults or []))) if self.result_status == 'read' else 17
 
     def render(self, console, width=74, height=21):
         background = '#0e1b2b'
@@ -325,16 +327,23 @@ class FaultMenu:
             help_text = tr('Tab / ← → Elegir · Enter Aceptar · Esc Cancelar', 'Tab / ← → Select · Enter Accept · Esc Cancel')
         else:
             if self.result_status == 'read' and self.faults:
-                self.page_size = max(1, body_height - 4)
+                descriptions = self.fault_scope != "confirmed_obd"
+                self.page_size = max(1, (body_height - 4) // (3 if descriptions else 1))
                 self.scroll_limit = max(0, len(self.faults) - self.page_size)
                 self.offset = min(self.offset, self.scroll_limit)
                 shown = self.faults[self.offset:self.offset + self.page_size]
                 table = Table(box=box.SIMPLE_HEAD, expand=True, padding=(0, 1), show_edge=False,
                               header_style=MUTED, row_styles=[f'on {background}', 'on #15263a'])
-                table.add_column(tr('Código', 'Code'), style=f'bold {AMBER}', ratio=1)
+                table.add_column(tr('Código', 'Code'), style=f'bold {AMBER}', width=6)
+                if descriptions:
+                    table.add_column(tr('Descripción', 'Description'), style='white', ratio=3)
                 table.add_column(tr('Estado', 'Status') if self.fault_scope == 'confirmed_obd' else tr('Estado ECU (hex)', 'ECU status (hex)'), justify='right', style='white', ratio=1)
                 for fault in shown:
-                    table.add_row(fault['code'], fault_status_text(fault))
+                    cells = [fault['code']]
+                    if descriptions:
+                        cells.append(fault_description(fault['code'], self.fault_scope) or '—')
+                    cells.append(fault_status_text(fault))
+                    table.add_row(*cells)
                 count_label = tr('1 error almacenado', '1 stored fault') if len(self.faults) == 1 else tr(f'{len(self.faults)} errores almacenados', f'{len(self.faults)} stored faults')
                 if self.fault_scope == 'confirmed_obd':
                     count_label = tr(f'Fallos confirmados OBD: {len(self.faults)}', f'Confirmed OBD faults: {len(self.faults)}')
