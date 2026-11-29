@@ -97,7 +97,9 @@ internal class FaultsDialog(
                 addView(panel.text(code.statusLabel(), 14f, DialogPanel.MUTED))
             }
             row.addView(heading, LinearLayout.LayoutParams(-1, -2))
-            Me21FaultDescriptions.description(code.code, code.scope)?.let {
+            val description = if (code.scope == "confirmed_obd") Sim4leFaultDescriptions.description(code.code)
+                else Me21FaultDescriptions.description(code.code, code.scope)
+            description?.let {
                 row.addView(panel.text(it, 15f, DialogPanel.MUTED), LinearLayout.LayoutParams(-1, -2).apply {
                     topMargin = panel.dp(4)
                 })

@@ -7,8 +7,10 @@ Never apply Mercedes-specific P0 meanings
 """
 try:
     from .dashboard_i18n import tr
+    from .sim4le_fault_descriptions import SIM4LE_DESCRIPTIONS
 except ImportError:
     from dashboard_i18n import tr
+    from sim4le_fault_descriptions import SIM4LE_DESCRIPTIONS
 
 DESCRIPTIONS = {
     "P0100": ("Señal del caudalímetro", "MAF signal"),
@@ -101,7 +103,8 @@ DESCRIPTIONS = {
 
 def fault_description(code, scope=None):
     if scope == "confirmed_obd":
-        return None
+        labels = SIM4LE_DESCRIPTIONS.get(code)
+        return tr(*labels) if labels else tr("Descripción SIM4LE no documentada", "SIM4LE description not documented")
     labels = DESCRIPTIONS.get(code)
     return tr(*labels) if labels else tr("Descripción ME2.1 no documentada", "ME2.1 description not documented")
 

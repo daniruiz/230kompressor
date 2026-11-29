@@ -327,21 +327,18 @@ class FaultMenu:
             help_text = tr('Tab / ← → Elegir · Enter Aceptar · Esc Cancelar', 'Tab / ← → Select · Enter Accept · Esc Cancel')
         else:
             if self.result_status == 'read' and self.faults:
-                descriptions = self.fault_scope != "confirmed_obd"
-                self.page_size = max(1, (body_height - 4) // (3 if descriptions else 1))
+                self.page_size = max(1, (body_height - 4) // 3)
                 self.scroll_limit = max(0, len(self.faults) - self.page_size)
                 self.offset = min(self.offset, self.scroll_limit)
                 shown = self.faults[self.offset:self.offset + self.page_size]
                 table = Table(box=box.SIMPLE_HEAD, expand=True, padding=(0, 1), show_edge=False,
                               header_style=MUTED, row_styles=[f'on {background}', 'on #15263a'])
                 table.add_column(tr('Código', 'Code'), style=f'bold {AMBER}', width=6)
-                if descriptions:
-                    table.add_column(tr('Descripción', 'Description'), style='white', ratio=3)
+                table.add_column(tr('Descripción', 'Description'), style='white', ratio=3)
                 table.add_column(tr('Estado', 'Status') if self.fault_scope == 'confirmed_obd' else tr('Estado ECU (hex)', 'ECU status (hex)'), justify='right', style='white', ratio=1)
                 for fault in shown:
                     cells = [fault['code']]
-                    if descriptions:
-                        cells.append(fault_description(fault['code'], self.fault_scope) or '—')
+                    cells.append(fault_description(fault['code'], self.fault_scope))
                     cells.append(fault_status_text(fault))
                     table.add_row(*cells)
                 count_label = tr('1 error almacenado', '1 stored fault') if len(self.faults) == 1 else tr(f'{len(self.faults)} errores almacenados', f'{len(self.faults)} stored faults')
