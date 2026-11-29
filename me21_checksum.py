@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""Mercedes 28F200 checksum fixer.
+"""Verify/fix all 16 ROM page checksums in supported 256 KiB ME2.1 images.
 
-Observed/validated layout for the supplied 256 KiB binaries:
-  CS1 = sum of uint16 little-endian words in [0x4000, 0x8000)
-        stored as uint32 little-endian at 0x3FFB4
-  CS2 = sum of uint16 little-endian words in [0x30000, 0x34000)
-        stored as uint32 little-endian at 0x3FFE0
-
-The sums are reduced modulo 2**32.
+Lengths come from the firmware's referenced page-length table. Each checksum
+is an unsigned sum of little-endian 16-bit words, stored at 0x3FFB0 + page*4.
+The final page excludes the checksum directory. Unknown layouts are rejected.
 """
 
 from __future__ import annotations
@@ -18,43 +14,46 @@ from pathlib import Path
 
 FLASH_SIZE = 0x40000
 
-CS1_START = 0x4000
-CS1_END = 0x8000
-CS1_OFFSET = 0x3FFB4
+PAGE_SIZE = 0x4000
+CHECKSUM_OFFSET = 0x3FFB0
 
-CS2_START = 0x30000
-CS2_END = 0x34000
-CS2_OFFSET = 0x3FFE0
+
+def page_lengths(data: bytes | bytearray) -> tuple[int, ...]:
+    if len(data) != FLASH_SIZE:
+        raise ValueError(f"Expected a 256 KiB image, got 0x{len(data):X} bytes")
+    candidates = []
+    for address in range(0, 0x10000 - 32, 2):
+        lengths = struct.unpack_from('<16H', data, address)
+        if (all(n == PAGE_SIZE for i, n in enumerate(lengths) if i not in (3, 15))
+                and lengths[3] in (0x2000, 0x2F00) and lengths[15] == 0x3FB0
+                and data.count(b'\xd4\x27' + struct.pack('<H', address)) >= 2):
+            candidates.append(lengths)
+    if len(candidates) != 1:
+        raise ValueError('Unsupported or ambiguous ME2.1 checksum length table')
+    return candidates[0]
 
 
 def sum_u16le(data: bytes | bytearray, start: int, end: int) -> int:
-    block = memoryview(data)[start:end]
-    if len(block) % 2:
-        raise ValueError("Checksum block length must be even")
-    return sum(v[0] for v in struct.iter_unpack("<H", block)) & 0xFFFFFFFF
+    if not 0 <= start <= end <= len(data) or (end - start) % 2:
+        raise ValueError('Invalid checksum block bounds')
+    return sum(v[0] for v in struct.iter_unpack('<H', memoryview(data)[start:end])) & 0xFFFFFFFF
 
 
-def calculate(data: bytes | bytearray) -> tuple[int, int]:
+def calculate(data: bytes | bytearray) -> tuple[int, ...]:
+    return tuple(sum_u16le(data, page * PAGE_SIZE, page * PAGE_SIZE + length)
+                 for page, length in enumerate(page_lengths(data)))
+
+
+def stored(data: bytes | bytearray) -> tuple[int, ...]:
     if len(data) != FLASH_SIZE:
-        raise ValueError(
-            f"Expected a 0x{FLASH_SIZE:X}-byte (256 KiB) image, got 0x{len(data):X} bytes"
-        )
-    cs1 = sum_u16le(data, CS1_START, CS1_END)
-    cs2 = sum_u16le(data, CS2_START, CS2_END)
-    return cs1, cs2
-
-
-def stored(data: bytes | bytearray) -> tuple[int, int]:
-    cs1 = int.from_bytes(data[CS1_OFFSET:CS1_OFFSET + 4], "little")
-    cs2 = int.from_bytes(data[CS2_OFFSET:CS2_OFFSET + 4], "little")
-    return cs1, cs2
+        raise ValueError('Expected a 256 KiB image')
+    return struct.unpack_from('<16I', data, CHECKSUM_OFFSET)
 
 
 def fix(data: bytes | bytearray) -> bytearray:
+    values = calculate(data)
     out = bytearray(data)
-    cs1, cs2 = calculate(out)
-    out[CS1_OFFSET:CS1_OFFSET + 4] = cs1.to_bytes(4, "little")
-    out[CS2_OFFSET:CS2_OFFSET + 4] = cs2.to_bytes(4, "little")
+    struct.pack_into('<16I', out, CHECKSUM_OFFSET, *values)
     return out
 
 
@@ -68,24 +67,23 @@ def main() -> int:
     if args.output and args.in_place:
         ap.error("use either --output or --in-place, not both")
 
-    data = args.bin.read_bytes()
-    calc1, calc2 = calculate(data)
-    old1, old2 = stored(data)
-
-    print(f"CS1 [0x{CS1_START:05X}:0x{CS1_END:05X}] -> @0x{CS1_OFFSET:05X}")
-    print(f"    stored     0x{old1:08X}")
-    print(f"    calculated 0x{calc1:08X}  {'OK' if old1 == calc1 else 'BAD'}")
-    print(f"CS2 [0x{CS2_START:05X}:0x{CS2_END:05X}] -> @0x{CS2_OFFSET:05X}")
-    print(f"    stored     0x{old2:08X}")
-    print(f"    calculated 0x{calc2:08X}  {'OK' if old2 == calc2 else 'BAD'}")
-
-    dst = args.bin if args.in_place else args.output
-    if dst is not None:
-        corrected = fix(data)
-        dst.write_bytes(corrected)
-        print(f"Written: {dst}")
-
-    return 0 if (old1 == calc1 and old2 == calc2) else 1
+    try:
+        data = args.bin.read_bytes()
+        lengths = page_lengths(data)
+        calculated, previous = calculate(data), stored(data)
+        for page, (length, old, new) in enumerate(zip(lengths, previous, calculated)):
+            start = page * PAGE_SIZE
+            print(f"Page {page:02d} [0x{start:05X}:0x{start+length:05X}] "
+                  f"@0x{CHECKSUM_OFFSET+4*page:05X}: "
+                  f"0x{old:08X} -> 0x{new:08X} {'OK' if old == new else 'BAD'}")
+        dst = args.bin if args.in_place else args.output
+        if dst is not None:
+            dst.write_bytes(fix(data))
+            print(f"Written: {dst}")
+            return 0
+        return 0 if previous == calculated else 1
+    except (OSError, ValueError) as error:
+        ap.exit(2, f"Error: {error}\n")
 
 
 if __name__ == "__main__":
