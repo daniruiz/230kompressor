@@ -22,12 +22,16 @@ internal object DemoSamples {
     }
 
     fun sample(ecu: DemoEcu, seconds: Double, at: Long, acquisitionMs: Double = 125.0): Sample {
-        val phase = seconds % 8
+        val phase = seconds % 16
         val load = (60 + 175 * (.5 + .5 * sin(seconds / 2.2))).toInt()
         val rpm = (900 + 5200 * (.5 + .5 * sin(seconds / 3 - 1.5))).toInt()
         val correction = if (phase >= 2) maxOf(0, 8 - ((phase - 2) * 2).toInt()) else 0
-        val coolant = (140 + 18 * sin(seconds / 4 - 1.5)).toInt()
-        val intake = (98 + 20 * sin(seconds / 4 - 2.5)).toInt()
+        // Every two minutes, warm up for 60 seconds and cool down in six.
+        // The brief peak is only one degree above each warning threshold.
+        val heatPhase = seconds % 120
+        val heat = minOf(heatPhase / 60, (66 - heatPhase) / 6).coerceAtLeast(0.0)
+        val coolant = (82 + 29 * heat).roundToInt() + 40
+        val intake = (38 + 33 * heat).roundToInt() + 40
         // Hold lean, boundary, neutral and rich readings long enough to see their labels.
         val oxygen = intArrayOf(36, 85, 86, 87, 88, 89, 164)[(seconds / 2).toInt() % 7]
         if (ecu == DemoEcu.ME21) {

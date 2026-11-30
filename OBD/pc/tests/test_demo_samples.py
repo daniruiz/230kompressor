@@ -21,7 +21,7 @@ class DemoTests(unittest.TestCase):
     def test_both_demos_vary_all_visible_signals_and_cross_alert_thresholds(self):
         for family in ('ME2.1', 'SIM4LE'):
             samples = [demo_sample(t / 2, family, at=100 + t / 2, duration_ms=125)
-                       for t in range(64)]
+                       for t in range(256)]
             values = [s.values() for s in samples]
             for name in ('rpm', 'load', 'injection_ms', 'duty_percent', 'throttle_percent',
                          'trims_percent', 'maf_g_s', 'advance_degrees', 'oxygen_v', 'bypass_percent'):
@@ -48,6 +48,22 @@ class DemoTests(unittest.TestCase):
             else:
                 self.assertTrue(all(s.adapter_voltage_status == 'ok' for s in samples))
                 self.assertTrue(all(v.ecu_voltage_v is None and v.map_kpa is None for v in values))
+
+    def test_demo_temperature_alerts_are_delayed_brief_and_retard_events_are_halved(self):
+        for family in ('ME2.1', 'SIM4LE'):
+            values = [demo_sample(t / 8, family, at=t / 8, duration_ms=125).values()
+                      for t in range(1920)]
+            for channel, limit in ((0, 110), (1, 70)):
+                temperatures = [v.temperatures_c[channel] for v in values]
+                self.assertEqual(max(temperatures), limit + 1)
+                hot = [i / 8 for i, temperature in enumerate(temperatures) if temperature > limit]
+                self.assertGreaterEqual(min(hot), 55)
+                # Two brief excursions in four minutes, at most two seconds each.
+                self.assertLessEqual(len(hot) / 8, 4)
+            active = [v.high_retard for v in values[:512]]
+            starts = sum(current and not previous
+                         for previous, current in zip([False] + active, active))
+            self.assertEqual(starts, 4)  # Previously eight events in 64 seconds.
 
     def test_worker_runs_each_demo_without_creating_a_reader(self):
         for family in ('me21', 'sim4le'):

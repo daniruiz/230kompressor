@@ -22,13 +22,17 @@ def demo_corrections(family='ME2.1'):
 
 
 def demo_sample(t, family='ME2.1', *, at, duration_ms):
-    phase = t % 8
+    phase = t % 16
     load = int(60 + 175 * (.5 + .5 * math.sin(t / 2.2)))
     rpm = int(900 + 5200 * (.5 + .5 * math.sin(t / 3 - 1.5)))
     correction = max(0, 8 - int((phase - 2) * 2)) if phase >= 2 else 0
     corrections = (correction, max(0, correction - 2), 0, 0)
-    coolant = int(100 + 18 * math.sin(t / 4 - 1.5))
-    iat = int(58 + 20 * math.sin(t / 4 - 2.5))
+    # Every two minutes, warm up for 60 seconds and cool down in six.
+    # The brief peak is only one degree above each warning threshold.
+    heat_phase = t % 120
+    heat = max(0, min(heat_phase / 60, (66 - heat_phase) / 6))
+    coolant = int(82 + 29 * heat + .5)
+    iat = int(38 + 33 * heat + .5)
     # Hold each O2 state long enough to see rich, lean and the unlabelled band.
     oxygen = (36, 85, 86, 87, 88, 89, 164)[int(t / 2) % 7]
     effort = .5 + .5 * math.sin(t / 3 - 1)

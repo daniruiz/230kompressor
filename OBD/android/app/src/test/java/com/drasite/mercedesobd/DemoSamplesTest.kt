@@ -130,6 +130,25 @@ class DemoSamplesTest {
         }
     }
 
+    @Test fun demoTemperatureAlertsAreDelayedBriefAndRetardEventsAreHalved() {
+        for (ecu in DemoEcu.entries) {
+            val values = (0 until 1920).map { DemoSamples.sample(ecu, it / 8.0, it * 125L).values }
+            for ((temperatures, limit) in listOf(
+                values.map { it.coolantC!! } to TemperatureAlerts.MOTOR_LIMIT,
+                values.map { it.iatC!! } to TemperatureAlerts.INTAKE_LIMIT,
+            )) {
+                assertEquals(limit + 1, temperatures.max())
+                val hot = temperatures.indices.filter { temperatures[it] > limit }
+                assertTrue(hot.first() / 8.0 >= 55)
+                // Two brief excursions in four minutes, at most two seconds each.
+                assertTrue(hot.size / 8.0 <= 4)
+            }
+            val active = values.take(512).map { it.highRetard }
+            val starts = active.indices.count { active[it] && (it == 0 || !active[it - 1]) }
+            assertEquals(4, starts) // Previously eight events in 64 seconds.
+        }
+    }
+
     @Test fun bothDemosCoverNormalAndHotTemperaturesAndChangingMetrics() {
         for (ecu in DemoEcu.entries) {
             val samples = (0..480).map { DemoSamples.sample(ecu, it / 8.0, it * 125L) }
