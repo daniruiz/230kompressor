@@ -36,6 +36,7 @@ class MainActivity : Activity() {
         const val ADAPTER_PERMISSIONS_REQUEST = 3
         const val EXPORT_LOGS_REQUEST = 1001
         const val ENABLE_BLUETOOTH_REQUEST = 1002
+        const val LOAD_CSV_REQUEST = 1003
     }
 
     private enum class BluetoothAction { CONNECT, AUTO_CONNECT }
@@ -461,6 +462,8 @@ class MainActivity : Activity() {
             export = { prepareLogs(it, false) },
             share = { prepareLogs(it, true) },
             delete = ::deleteLogs,
+            viewCsv = { name -> startActivity(Intent(this, CsvLogActivity::class.java).putExtra("log_name", name)) },
+            loadCsv = ::loadCsv,
         ).show()
     }
 
@@ -479,6 +482,21 @@ class MainActivity : Activity() {
                 if (!isFinishing && !isDestroyed) logsMenu()
             }
         }.start()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun loadCsv() {
+        try {
+            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+                putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("text/csv", "text/comma-separated-values",
+                    "application/csv", "text/x-csv", "application/vnd.ms-excel", "text/plain", "application/octet-stream"))
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }, LOAD_CSV_REQUEST)
+        } catch (_: ActivityNotFoundException) {
+            model.notice(tr("No hay un selector de archivos disponible", "No file picker available"))
+        }
     }
 
     private fun prepareLogs(names: List<String>, share: Boolean) {
@@ -529,6 +547,16 @@ class MainActivity : Activity() {
     @Deprecated("Platform activity result used to avoid extra dependencies")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == LOAD_CSV_REQUEST) {
+            if (resultCode == RESULT_OK && data?.data != null) {
+                startActivity(Intent(this, CsvLogActivity::class.java).apply {
+                    action = Intent.ACTION_VIEW
+                    setDataAndType(data.data, "text/csv")
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                })
+            }
+            return
+        }
         if (requestCode == ENABLE_BLUETOOTH_REQUEST) {
             completeAdapterRequest(pendingBluetoothEnable)
             return

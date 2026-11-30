@@ -24,13 +24,22 @@ internal class LogsDialog(
     private val export: (List<String>) -> Unit,
     private val share: (List<String>) -> Unit,
     private val delete: (List<String>) -> Unit,
+    private val viewCsv: (String) -> Unit,
+    private val loadCsv: () -> Unit,
 ) {
     private val panel = DialogPanel(activity, tr("Registros", "Logs"), tr("Selecciona archivos CSV o JSONL", "Select CSV or JSONL files"))
     private val selected = BooleanArray(files.size)
     private val list = ListView(activity).apply { choiceMode = ListView.CHOICE_MODE_MULTIPLE }
     private val all = CheckBox(activity).apply { text = tr("Todos", "All"); textSize = 14f }
     private val count = panel.text("", 13f, DialogPanel.MUTED)
+    private val viewButton = panel.icon(R.drawable.ic_chart, tr("Visualizar CSV", "View CSV"), DialogPanel.CYAN) {
+        val names = names()
+        if (names.size == 1 && names.single().endsWith(".csv", true)) {
+            viewCsv(names.single())
+        }
+    }
     private val exportButton = panel.icon(R.drawable.ic_export, tr("Exportar", "Export"), DialogPanel.CYAN) { selectedAction(export) }
+    private val loadButton = panel.icon(R.drawable.ic_import, tr("Cargar CSV", "Load CSV"), DialogPanel.CYAN) { loadCsv() }
     private val shareButton = panel.icon(R.drawable.ic_share, tr("Compartir", "Share"), DialogPanel.CYAN) { selectedAction(share) }
     private val deleteButton = panel.icon(R.drawable.ic_delete, tr("Borrar", "Delete"), DialogPanel.RED) { confirmDelete() }
     private var updating = false
@@ -63,6 +72,8 @@ internal class LogsDialog(
         panel.actions.addView(all)
         panel.actions.addView(count, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = panel.dp(8) })
         panel.actions.addView(exportButton)
+        panel.actions.addView(loadButton)
+        panel.actions.addView(viewButton)
         panel.actions.addView(shareButton)
         panel.actions.addView(deleteButton)
         all.setOnCheckedChangeListener { _, checked ->
@@ -87,6 +98,7 @@ internal class LogsDialog(
         all.isEnabled = files.isNotEmpty()
         updating = false
         listOf(exportButton, shareButton, deleteButton).forEach { it.available(number > 0) }
+        viewButton.available(number == 1 && names().single().endsWith(".csv", true))
     }
 
     private fun selectedAction(action: (List<String>) -> Unit) {
