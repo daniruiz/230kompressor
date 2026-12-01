@@ -1,2 +1,15 @@
 Options -Indexes
 DirectoryIndex index.html
+
+RewriteEngine On
+
+# One public origin: https://m111kompressor.drasite.com, without www.
+# Limited to the production host so previews on other hosts keep working.
+RewriteCond %{HTTP_HOST} ^(www\.)?m111kompressor\.drasite\.com$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://m111kompressor.drasite.com%{REQUEST_URI} [R=301,L,NE]
+
+# /index.html is the same page as /.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]

@@ -48,14 +48,23 @@
     window.location.replace(target.href);
     return;
   }
+  // The HTML links to the clean, canonical URLs that crawlers should see. The
+  // explicit ?lang= choice is added only when someone is about to follow the
+  // link, so it still beats the browser language when storage is blocked.
+  const prepare = (link) => {
+    const target = pageForLanguage(link.dataset.language);
+    target.search = window.location.search;
+    target.searchParams.set("lang", link.dataset.language);
+    target.hash = window.location.hash;
+    link.href = target.href;
+  };
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-language]").forEach((link) => {
+      // pointerdown covers middle clicks and context menus; focus covers keys.
+      link.addEventListener("pointerdown", () => prepare(link));
+      link.addEventListener("focus", () => prepare(link));
       link.addEventListener("click", () => {
-        const target = pageForLanguage(link.dataset.language);
-        target.search = window.location.search;
-        target.searchParams.set("lang", link.dataset.language);
-        target.hash = window.location.hash;
-        link.href = target.href;
+        prepare(link);
         try {
           localStorage.setItem("m111-language", link.dataset.language);
         } catch {
