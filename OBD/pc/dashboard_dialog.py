@@ -17,7 +17,7 @@ class DashboardDialog:
         screen = console.render_lines(self.background, options.update(width=width, height=height))
         screen = [list(Segment.apply_style(row, post_style=Style(dim=True))) for row in screen]
         dialog_width = min(74, max(1, width - 8))
-        dialog_height = min(self.menu.preferred_height(), max(1, height - 4))
+        dialog_height = min(self.menu.preferred_height(console, dialog_width), max(1, height - 4))
         left = (width - dialog_width) // 2
         top = (height - dialog_height) // 2
         dialog = self.menu.render(console, dialog_width, dialog_height)

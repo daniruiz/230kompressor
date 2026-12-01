@@ -293,12 +293,39 @@ class FaultMenu:
         finally:
             self.busy = False
 
-    def preferred_height(self):
+    def preferred_height(self, console=None, width=74):
         if self.confirm:
             return 17
         if self.result_status == 'error':
             return 21
-        return max(19, min(25, 16 + 3 * len(self.faults or []))) if self.result_status == 'read' else 17
+        if self.result_status == 'read' and self.faults and console is not None:
+            options = console.options.update(width=max(1, width - 6), height=None)
+            rows = console.render_lines(self.fault_table(self.faults, '#0e1b2b'), options, pad=False)
+            return max(19, 12 + len(rows))
+        return max(19, 16 + 3 * len(self.faults or [])) if self.result_status == 'read' else 17
+
+    def fault_table(self, faults, background):
+        table = Table(box=box.SIMPLE_HEAD, expand=True, padding=(0, 1), show_edge=False,
+                      header_style=MUTED, row_styles=[f'on {background}', 'on #15263a'])
+        table.add_column(tr('Código', 'Code'), style=f'bold {AMBER}', width=6)
+        table.add_column(tr('Descripción', 'Description'), style='white', ratio=3)
+        table.add_column(tr('Estado', 'Status') if self.fault_scope == 'confirmed_obd' else tr('Estado ECU (hex)', 'ECU status (hex)'), justify='right', style='white', ratio=1)
+        for fault in faults:
+            table.add_row(fault['code'], fault_description(fault['code'], self.fault_scope), fault_status_text(fault))
+        return table
+
+    def fitting_fault_count(self, console, options, height, start, background, from_end=False):
+        # Measure complete rows, including wrapped descriptions and table headings.
+        low, high = 0, min(len(self.faults) - start, max(1, height))
+        while low < high:
+            count = (low + high + 1) // 2
+            faults = self.faults[-count:] if from_end else self.faults[start:start + count]
+            lines = console.render_lines(self.fault_table(faults, background), options, pad=False)
+            if len(lines) <= height:
+                low = count
+            else:
+                high = count - 1
+        return max(1, low)
 
     def render(self, console, width=74, height=21):
         background = '#0e1b2b'
@@ -327,20 +354,16 @@ class FaultMenu:
             help_text = tr('Tab / ← → Elegir · Enter Aceptar · Esc Cancelar', 'Tab / ← → Select · Enter Accept · Esc Cancel')
         else:
             if self.result_status == 'read' and self.faults:
-                self.page_size = max(1, (body_height - 4) // 3)
-                self.scroll_limit = max(0, len(self.faults) - self.page_size)
+                table_options = console.options.update(width=max(1, width - 6), height=None)
+                table_height = max(1, body_height - 2)  # Count and page indicator.
+                last_page_size = self.fitting_fault_count(console, table_options, table_height,
+                                                         0, background, from_end=True)
+                self.scroll_limit = max(0, len(self.faults) - last_page_size)
                 self.offset = min(self.offset, self.scroll_limit)
+                self.page_size = self.fitting_fault_count(console, table_options, table_height,
+                                                         self.offset, background)
                 shown = self.faults[self.offset:self.offset + self.page_size]
-                table = Table(box=box.SIMPLE_HEAD, expand=True, padding=(0, 1), show_edge=False,
-                              header_style=MUTED, row_styles=[f'on {background}', 'on #15263a'])
-                table.add_column(tr('Código', 'Code'), style=f'bold {AMBER}', width=6)
-                table.add_column(tr('Descripción', 'Description'), style='white', ratio=3)
-                table.add_column(tr('Estado', 'Status') if self.fault_scope == 'confirmed_obd' else tr('Estado ECU (hex)', 'ECU status (hex)'), justify='right', style='white', ratio=1)
-                for fault in shown:
-                    cells = [fault['code']]
-                    cells.append(fault_description(fault['code'], self.fault_scope))
-                    cells.append(fault_status_text(fault))
-                    table.add_row(*cells)
+                table = self.fault_table(shown, background)
                 count_label = tr('1 error almacenado', '1 stored fault') if len(self.faults) == 1 else tr(f'{len(self.faults)} errores almacenados', f'{len(self.faults)} stored faults')
                 if self.fault_scope == 'confirmed_obd':
                     count_label = tr(f'Fallos confirmados OBD: {len(self.faults)}', f'Confirmed OBD faults: {len(self.faults)}')
@@ -477,7 +500,7 @@ class CorrectionsMenu:
             self.generation += 1
             self.message = tr('Sesión finalizada', 'Session ended')
 
-    def preferred_height(self):
+    def preferred_height(self, console=None, width=74):
         return 22 if self.result is not None and self.result.maps is not None else 19
 
     def render(self, console, width=74, height=22):

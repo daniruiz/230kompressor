@@ -11,7 +11,9 @@ import dashboard_i18n
 from fault_descriptions import DESCRIPTIONS, fault_description
 from sim4le_fault_descriptions import SIM4LE_DESCRIPTIONS
 from mercedes_dashboard import FaultMenu
+from dashboard_dialog import DashboardDialog
 from rich.console import Console
+from rich.text import Text
 
 
 class FaultDescriptionTests(unittest.TestCase):
@@ -34,11 +36,59 @@ class FaultDescriptionTests(unittest.TestCase):
             output = io.StringIO()
             console = Console(file=output, width=74, color_system=None)
             with patch.object(dashboard_i18n, 'LANGUAGE', language):
-                console.print(menu.render(console, height=menu.preferred_height()))
+                console.print(menu.render(console, height=25))
             self.assertIn(label, output.getvalue())
             self.assertIn('P0806', output.getvalue())
             self.assertIn('40', output.getvalue())
             self.assertGreater(menu.scroll_limit, 0)
+
+    def test_pages_fill_available_height_without_clipping_wrapped_faults(self):
+        for language in ('es', 'en'):
+            for scope in (None, 'confirmed_obd'):
+                for width, height in ((58, 25), (74, 25), (74, 40)):
+                    with self.subTest(language=language, scope=scope, width=width, height=height):
+                        menu = FaultMenu()
+                        menu.open = True
+                        menu.result_status = 'read'
+                        menu.fault_scope = scope
+                        menu.faults = [dict(code=f'P{i:04}', status=64, scope=scope) for i in range(40)]
+                        console = Console(file=io.StringIO(), width=width, height=height, color_system=None)
+                        def description(code, scope):
+                            return ('Long description with several wrapped lines ' if int(code[1:]) % 3 == 0
+                                    else 'Short description ') + 'END' + code
+                        seen = set()
+                        with patch.object(dashboard_i18n, 'LANGUAGE', language), \
+                                patch('mercedes_dashboard.fault_description', side_effect=description):
+                            while True:
+                                panel = menu.render(console, width=width, height=height)
+                                body = panel.renderable['body'].renderable
+                                options = console.options.update(width=width - 6, height=None)
+                                self.assertLessEqual(len(console.render_lines(body, options)), height - 10)
+                                shown = menu.faults[menu.offset:menu.offset + menu.page_size]
+                                output = ''.join(segment.text for line in console.render_lines(panel) for segment in line)
+                                for fault in shown:
+                                    self.assertIn('END' + fault['code'], output)
+                                    seen.add(fault['code'])
+                                if menu.offset + menu.page_size < len(menu.faults):
+                                    extra = menu.faults[menu.offset:menu.offset + menu.page_size + 1]
+                                    table = menu.fault_table(extra, '#0e1b2b')
+                                    self.assertGreater(len(console.render_lines(table, options)), height - 12)
+                                if menu.offset == menu.scroll_limit:
+                                    break
+                                menu.key('pagedown')
+                        self.assertEqual(seen, {fault['code'] for fault in menu.faults})
+
+    def test_dialog_grows_with_terminal_and_shows_more_than_three_codes(self):
+        menu = FaultMenu()
+        menu.result_status = 'read'
+        menu.faults = [dict(code='P0806', status=64)] * 40
+        sizes = []
+        for height in (30, 50):
+            console = Console(file=io.StringIO(), width=90, height=height, color_system=None)
+            console.print(DashboardDialog(Text('Dashboard'), menu))
+            sizes.append(menu.page_size)
+        self.assertGreater(sizes[0], 3)
+        self.assertGreater(sizes[1], sizes[0])
 
 
 class Sim4leFaultDescriptionTests(unittest.TestCase):
@@ -79,7 +129,7 @@ class Sim4leFaultDescriptionTests(unittest.TestCase):
         output = io.StringIO()
         console = Console(file=output, width=74, color_system=None)
         with patch.object(dashboard_i18n, 'LANGUAGE', 'es'):
-            console.print(menu.render(console, height=menu.preferred_height()))
+            console.print(menu.render(console, height=25))
         self.assertIn('sobrealimentación', output.getvalue())
         self.assertIn('Confirmado', output.getvalue())
         self.assertGreater(menu.scroll_limit, 0)
