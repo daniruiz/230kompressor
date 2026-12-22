@@ -16,6 +16,8 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
     private val density = resources.displayMetrics.density
     private val colors = intArrayOf(0xFFFFA544.toInt(), 0xFF5DE4F2.toInt(), 0xFFEFA9FF.toInt(),
         0xFF82EC9B.toInt(), 0xFFFF758D.toInt(), 0xFF87ADFF.toInt(), 0xFFFFED85.toInt())
+    private val knockColors = intArrayOf(0xFFFF4141.toInt(), 0xFFFF8966.toInt(),
+        0xFFFF4F85.toInt(), 0xFFFFB6B6.toInt())
     private var lastX = 0f
     private var dragging = false
     private val scale = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
@@ -74,7 +76,8 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
             val labelWidth = plotWidth / signals.size
             signals.forEachIndexed { index, signal ->
                 val data = trace.columns[column++]
-                val color = colors[index]
+                val channel = signal.knockChannel
+                val color = if (channel == null) colors[index] else knockColors[channel - 1]
                 val x = left + index * labelWidth
                 val unit = if (signal.unit.isEmpty()) "" else " ${signal.unit}"
                 val title = "${tr(signal.es, signal.en)}: ${number(data.values[selected])}$unit"
@@ -87,7 +90,8 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
                 if (data.available) {
                     canvas.save()
                     canvas.clipRect(left, graphTop, right, graphBottom)
-                    drawSignal(canvas, data, from, until, left, right, graphTop, graphBottom, color)
+                    drawSignal(canvas, data, from, until, left, right, graphTop, graphBottom, color,
+                        if (channel == null) data.min else 0f, if (channel == null) data.max else trace.knockCeiling)
                     canvas.restore()
                 }
             }
@@ -111,7 +115,7 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
 
     /** Envelope per screen pixel: preserve peaks rather than dropping every Nth sample. */
     private fun drawSignal(canvas: Canvas, data: TraceColumn, from: Int, until: Int,
-        left: Float, right: Float, top: Float, bottom: Float, color: Int) {
+        left: Float, right: Float, top: Float, bottom: Float, color: Int, scaleMin: Float, scaleMax: Float) {
         paint.color = color; paint.strokeWidth = dp(1.2f)
         var bucket = Int.MIN_VALUE
         var x = 0f; var first = 0f; var last = 0f; var min = 0f; var max = 0f
@@ -127,8 +131,8 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
             val value = data.values[i]
             if (!value.isFinite()) { flush(); bucket = Int.MIN_VALUE; connected = false; continue }
             val px = left + ((trace.times[i] - viewport.start) / viewport.span * (right - left)).toFloat()
-            val py = if (data.max == data.min) (top + bottom) / 2
-                else bottom - (value - data.min) / (data.max - data.min) * (bottom - top)
+            val py = if (scaleMax == scaleMin) (top + bottom) / 2
+                else bottom - (value - scaleMin) / (scaleMax - scaleMin) * (bottom - top)
             val bin = floor(px).toInt()
             if (bin != bucket) {
                 flush(); bucket = bin; x = px; first = py; min = py; max = py

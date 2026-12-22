@@ -4,6 +4,15 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class CsvTraceTest {
+    @Test fun knockScaleUsesOnlyCylinderPeaksAndPreservesMeasuredExtrema() {
+        val csv = "Time,advance_deg,knock_channel_1_deg,knock_channel_4_deg\n0,35,3,0\n"
+        assertEquals(12f, CsvTrace.read(csv.reader()).knockCeiling)
+        val trace = CsvTrace.read((csv + "1,30,6,14.25\n").reader())
+        assertEquals(14.25f, trace.knockCeiling)
+        assertEquals(3f, column(trace, "knock_channel_1_deg").min)
+        assertEquals(6f, column(trace, "knock_channel_1_deg").max)
+    }
+
     @Test fun readsProviderStreamsAndRejectsOversizedUnknownLengthStreams() {
         val bytes = "Time,rpm\n0,1000\n".toByteArray()
         // Providers need not implement available(), seeking or file-length metadata.

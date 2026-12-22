@@ -8,7 +8,8 @@ import java.io.IOException
 import java.time.Instant
 import kotlin.math.abs
 
-internal data class TraceSignal(val key: String, val es: String, val en: String, val unit: String)
+internal data class TraceSignal(val key: String, val es: String, val en: String, val unit: String,
+    val knockChannel: Int? = null)
 
 internal object TraceSignals {
     val tracks = listOf(
@@ -16,7 +17,7 @@ internal object TraceSignals {
         listOf(TraceSignal("iat_C", "Admisión", "Intake", "°C"), TraceSignal("coolant_C", "Refrigerante", "Coolant", "°C"),
             TraceSignal("ignition_temperature_correction_deg", "Ret. temp.", "Temp. retard", "°")),
         listOf(TraceSignal("advance_deg", "Avance", "Ignition", "°"), TraceSignal("oxygen_voltage_V", "Lambda", "Lambda", "V")) +
-            (1..4).map { TraceSignal("knock_channel_${it}_deg", "Ret. $it", "Ret. $it", "°") },
+            (1..4).map { TraceSignal("knock_channel_${it}_deg", "Ret. $it", "Ret. $it", "°", knockChannel = it) },
         listOf(TraceSignal("bypass_pct", "Boost", "Boost", "%"), TraceSignal("load_raw", "Carga", "Load", "/255"),
             TraceSignal("map_kpa", "MAP", "MAP", "kPa"), TraceSignal("throttle_pct", "Acelerador", "Throttle", "%"),
             TraceSignal("maf_g_s", "MAF", "MAF", "g/s"), TraceSignal("injector_duty_pct", "Inyección", "Injection", "%")),
@@ -30,6 +31,11 @@ internal data class TraceColumn(val values: FloatArray, val min: Float, val max:
 
 internal data class CsvTrace(val times: DoubleArray, val columns: List<TraceColumn>, val skipped: Int) {
     val duration get() = times.last()
+    // Keep all cylinders comparable across the entire log, including while zooming.
+    val knockCeiling = TraceSignals.all.indices
+        .filter { TraceSignals.all[it].knockChannel != null && columns[it].available }
+        .fold(12f) { ceiling, i -> maxOf(ceiling, columns[i].max) }
+
     fun nearest(time: Double): Int {
         val i = times.binarySearch(time)
         if (i >= 0) return i
