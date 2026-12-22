@@ -73,12 +73,15 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
             canvas.drawRect(0f, top, width.toFloat(), bottom - dp(2f), paint)
             val graphTop = top + dp(27f)
             val graphBottom = (bottom - dp(3f)).coerceAtLeast(graphTop + 1)
-            val labelWidth = plotWidth / signals.size
-            signals.forEachIndexed { index, signal ->
+            val visibleCount = signals.indices.count { trace.columns[column + it].available }
+            val labelWidth = plotWidth / visibleCount.coerceAtLeast(1)
+            var slot = 0
+            signals.forEachIndexed signalLoop@ { index, signal ->
                 val data = trace.columns[column++]
+                if (!data.available) return@signalLoop
                 val channel = signal.knockChannel
                 val color = if (channel == null) colors[index] else knockColors[channel - 1]
-                val x = left + index * labelWidth
+                val x = left + slot++ * labelWidth
                 val unit = if (signal.unit.isEmpty()) "" else " ${signal.unit}"
                 val title = "${tr(signal.es, signal.en)}: ${number(data.values[selected])}$unit"
                 val range = "Min=${number(data.min)} Max=${number(data.max)}"
@@ -87,13 +90,11 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
                 fittedText(canvas, title, x, top + dp(11f), color, 9f, labelWidth - dp(3f))
                 fittedText(canvas, range, x, top + dp(23f), color, 8f, labelWidth - dp(3f))
                 canvas.restore()
-                if (data.available) {
-                    canvas.save()
-                    canvas.clipRect(left, graphTop, right, graphBottom)
-                    drawSignal(canvas, data, from, until, left, right, graphTop, graphBottom, color,
-                        if (channel == null) data.min else 0f, if (channel == null) data.max else trace.knockCeiling)
-                    canvas.restore()
-                }
+                canvas.save()
+                canvas.clipRect(left, graphTop, right, graphBottom)
+                drawSignal(canvas, data, from, until, left, right, graphTop, graphBottom, color,
+                    if (channel == null) data.min else 0f, if (channel == null) data.max else trace.knockCeiling)
+                canvas.restore()
             }
             paint.color = 0xAAFFFFFF.toInt(); paint.strokeWidth = dp(1f)
             canvas.drawLine((left + right) / 2, graphTop, (left + right) / 2, graphBottom, paint)
