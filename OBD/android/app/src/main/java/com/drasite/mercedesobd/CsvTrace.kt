@@ -15,11 +15,11 @@ internal object TraceSignals {
         listOf(TraceSignal("rpm", "RPM", "RPM", ""), TraceSignal("speed_kph", "Velocidad", "Speed", "km/h")),
         listOf(TraceSignal("iat_C", "Admisión", "Intake", "°C"), TraceSignal("coolant_C", "Refrigerante", "Coolant", "°C"),
             TraceSignal("ignition_temperature_correction_deg", "Ret. temp.", "Temp. retard", "°")),
-        listOf(TraceSignal("advance_deg", "Avance", "Ignition", "°"), TraceSignal("oxygen_voltage_V", "Lambda", "Lambda", "V"),
-            TraceSignal("injector_duty_pct", "Duty", "Duty", "%")) + (1..4).map { TraceSignal("knock_channel_${it}_deg", "Ret. $it", "Ret. $it", "°") },
+        listOf(TraceSignal("advance_deg", "Avance", "Ignition", "°"), TraceSignal("oxygen_voltage_V", "Lambda", "Lambda", "V")) +
+            (1..4).map { TraceSignal("knock_channel_${it}_deg", "Ret. $it", "Ret. $it", "°") },
         listOf(TraceSignal("bypass_pct", "Boost", "Boost", "%"), TraceSignal("load_raw", "Carga", "Load", "/255"),
             TraceSignal("map_kpa", "MAP", "MAP", "kPa"), TraceSignal("throttle_pct", "Acelerador", "Throttle", "%"),
-            TraceSignal("maf_g_s", "MAF", "MAF", "g/s")),
+            TraceSignal("maf_g_s", "MAF", "MAF", "g/s"), TraceSignal("injector_duty_pct", "Inyección", "Injection", "%")),
     )
     val all = tracks.flatten()
 }
