@@ -16,8 +16,8 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
     private val density = resources.displayMetrics.density
     private val colors = intArrayOf(0xFFFFA544.toInt(), 0xFF5DE4F2.toInt(), 0xFFEFA9FF.toInt(),
         0xFF82EC9B.toInt(), 0xFFFF758D.toInt(), 0xFF87ADFF.toInt(), 0xFFFFED85.toInt())
-    private val knockColors = intArrayOf(0xFFFF4141.toInt(), 0xFFFF8966.toInt(),
-        0xFFFF4F85.toInt(), 0xFFFFB6B6.toInt())
+    private val knockColors = intArrayOf(0xFFFF4141.toInt(), 0xFFFF4658.toInt(),
+        0xFFFF4A6E.toInt(), 0xFFFF4F85.toInt())
     private var lastX = 0f
     private var dragging = false
     private val scale = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
