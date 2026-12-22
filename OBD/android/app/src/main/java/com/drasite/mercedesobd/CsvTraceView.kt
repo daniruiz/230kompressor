@@ -92,8 +92,13 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
                 canvas.restore()
                 canvas.save()
                 canvas.clipRect(left, graphTop, right, graphBottom)
-                drawSignal(canvas, data, from, until, left, right, graphTop, graphBottom, color,
-                    if (channel == null) data.min else 0f, if (channel == null) data.max else trace.knockCeiling)
+                val scaleMax = signal.fixedMax ?: if (channel == null) data.max else trace.knockCeiling
+                val scaleMin = when {
+                    channel != null -> 0f
+                    signal.fixedMax != null && data.min >= scaleMax -> 0f
+                    else -> data.min
+                }
+                drawSignal(canvas, data, from, until, left, right, graphTop, graphBottom, color, scaleMin, scaleMax)
                 canvas.restore()
             }
             paint.color = 0xAAFFFFFF.toInt(); paint.strokeWidth = dp(1f)
@@ -133,7 +138,7 @@ internal class CsvTraceView(context: Context, private val trace: CsvTrace) : Vie
             if (!value.isFinite()) { flush(); bucket = Int.MIN_VALUE; connected = false; continue }
             val px = left + ((trace.times[i] - viewport.start) / viewport.span * (right - left)).toFloat()
             val py = if (scaleMax == scaleMin) (top + bottom) / 2
-                else bottom - (value - scaleMin) / (scaleMax - scaleMin) * (bottom - top)
+                else bottom - (minOf(value, scaleMax) - scaleMin) / (scaleMax - scaleMin) * (bottom - top)
             val bin = floor(px).toInt()
             if (bin != bucket) {
                 flush(); bucket = bin; x = px; first = py; min = py; max = py

@@ -9,14 +9,15 @@ import java.time.Instant
 import kotlin.math.abs
 
 internal data class TraceSignal(val key: String, val es: String, val en: String, val unit: String,
-    val knockChannel: Int? = null)
+    val knockChannel: Int? = null, val fixedMax: Float? = null)
 
 internal object TraceSignals {
     val tracks = listOf(
         listOf(TraceSignal("rpm", "RPM", "RPM", ""), TraceSignal("speed_kph", "Velocidad", "Speed", "km/h")),
         listOf(TraceSignal("iat_C", "Admisión", "Intake", "°C"), TraceSignal("coolant_C", "Refrigerante", "Coolant", "°C"),
             TraceSignal("ignition_temperature_correction_deg", "Ret. temp.", "Temp. retard", "°")),
-        listOf(TraceSignal("advance_deg", "Avance", "Ignition", "°"), TraceSignal("oxygen_voltage_V", "Lambda", "Lambda", "V")) +
+        listOf(TraceSignal("advance_deg", "Avance", "Ignition", "°", fixedMax = 41f),
+            TraceSignal("oxygen_voltage_V", "Lambda", "Lambda", "V", fixedMax = 1f)) +
             (1..4).map { TraceSignal("knock_channel_${it}_deg", "Ret. $it", "Ret. $it", "°", knockChannel = it) },
         listOf(TraceSignal("bypass_pct", "Boost", "Boost", "%"), TraceSignal("load_raw", "Carga", "Load", "/255"),
             TraceSignal("map_kpa", "MAP", "MAP", "kPa"), TraceSignal("throttle_pct", "Acelerador", "Throttle", "%"),
