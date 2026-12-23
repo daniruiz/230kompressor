@@ -13,3 +13,6 @@ RewriteRule ^ https://m111kompressor.drasite.com%{REQUEST_URI} [R=301,L,NE]
 # /index.html is the same page as /.
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
+
+# Googlebot still requests the old icon below the Spanish home page.
+RewriteRule ^es\.html/favicon\.svg$ /favicon.svg [R=301,L]
