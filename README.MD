@@ -5,6 +5,8 @@ Free ECU tuning resources and reverse-engineering documentation for **Mercedes-B
 The aim is to make these ECUs easier to understand and calibrate: fuel and ignition maps, supercharger bypass control, temperature-related ignition correction, and the limiter behavior encountered with larger supercharger pulleys or missing ABS signals.
 
 > [!TIP]
+> [M111Kompressor](https://m111kompressor.drasite.com/) · [En español](https://m111kompressor.drasite.com/es.html)
+>
 > **Need a custom tune for your engine?** Contact **[Daniel at daniel@drasite.com](mailto:daniel@drasite.com) or via [Instagram @dani_ruiz24](https://www.instagram.com/dani_ruiz24/)**.
 
 [Map definitions](Map%20Definitions/) · [Stock ECU binaries](Original%20Binaries/) · [Map comparison images](tables/) · [Getting started](#getting-started)
