@@ -768,6 +768,12 @@ nav > a:hover {
   height: 100%;
   object-fit: contain;
 }
+.logs-capture {
+  max-width: 280px;
+  aspect-ratio: 1280 / 576;
+  margin-top: 12px;
+  border-radius: 8px;
+}
 .winols-capture {
   aspect-ratio: 1918 / 1156;
   border: 1px solid #8692a4;
